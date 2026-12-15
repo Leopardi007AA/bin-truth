@@ -1,0 +1,23 @@
+# Taxonomy v1: the common vocabulary of rules (D), model (B) and app (C).
+# DRAFT written by role A from the team plan. Role C owns this file: review, then freeze.
+version: 1
+attributes:
+  soiled: {type: boolean, description: "food residue, grease, or not empty"}
+  has_cap_or_lid: {type: boolean, description: "cap or lid still on the item"}
+  glass_color: {type: enum, values: [clear, green, brown, unknown]}
+classes:
+  - {id: paper, description: "loose paper, newspapers, sheets", attributes: [soiled]}
+  - {id: cardboard, description: "corrugated cardboard, boxes (also pizza boxes)", attributes: [soiled]}
+  - {id: carton_composite, description: "beverage and milk cartons (Tetra Pak type)", attributes: [has_cap_or_lid]}
+  - {id: glass, description: "glass bottles and jars", attributes: [glass_color, has_cap_or_lid, soiled]}
+  - {id: metal_can, description: "cans, tins, metal jars", attributes: [soiled, has_cap_or_lid]}
+  - {id: plastic_bottle, description: "plastic bottles", attributes: [has_cap_or_lid]}
+  - {id: plastic_container, description: "trays, tubs, yogurt pots", attributes: [soiled, has_cap_or_lid]}
+  - {id: plastic_film_bag, description: "bags, films, wrappers", attributes: [soiled]}
+  - {id: food_waste, description: "organic food scraps", attributes: []}
+  - {id: battery, description: "batteries and small cells (special collection)", attributes: []}
+  - {id: textile_shoes, description: "clothes and shoes", attributes: []}
+  - {id: other_non_recyclable, description: "everything that goes in residual waste (shards, dirt, etc.)", attributes: []}
+# Each bin in a municipality file also has a `stream` field:
+# paper, plastic, metal, glass, organic, residual, mixed, hazardous, textile
+streams: [paper, plastic, metal, glass, organic, residual, mixed, hazardous, textile]
