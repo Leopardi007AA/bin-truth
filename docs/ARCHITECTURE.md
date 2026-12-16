@@ -1,41 +1,40 @@
-# Architecture
+# Architecture and implementation status
 
-```
-[Phone / browser]
-  React PWA (web/)
-        | photo
+```text
+[Browser]
+  `web/` manual lookup + comparison UI
+        | JSON rules request / optional image upload
         v
-[FastAPI backend] (backend/)
-  |-- classifier  -> onnxruntime: ml/artifacts/model.onnx (+ calibration.json, labels.json)
-  '-- rules engine -> rules/municipalities/<slug>.yaml
+[FastAPI] backend/app/main.py
+  |-- rules engine -> rules/municipalities/<slug>.yaml
+  |-- optional ONNX adapter -> ml/artifacts/{model.onnx, labels.json, calibration.json}
+  '-- shared preprocess -> backend/app/preprocess.py
         |
         v
-JSON answer: bin, reason, citation, follow-up questions, abstention
+JSON: ok + cited bin, need_info + question, unknown_rule, or model abstention
 ```
 
-Deploy: one Docker container. Backup plan: Hugging Face Spaces (Docker).
+The local UI and rules API are implemented. The classifier adapter is prepared but unavailable: no model, labels or calibration is committed. The UI therefore uses manual class selection. No public deployment is configured; role C/team must select and set up its own host.
 
-## Four pillars
+## Four product pillars
 
-1. **Calibrated vision**: 12-class fine-tuned image classifier, temperature scaling.
-2. **Rules registry**: one YAML per municipality; every rule cites document and page.
-3. **Adaptive questions**: ask only attributes that change the bin in that city.
-4. **Abstention**: below threshold tau the app says "not sure".
+1. **Vision (planned):** 12-class image classifier; no model or performance claim exists yet.
+2. **Rules registry:** one YAML file per municipality; each supported destination has an official-source citation.
+3. **Adaptive questions:** ask for attributes only where candidate rules lead to different destinations.
+4. **Abstention:** below calibrated `τ`, do not claim a predicted class; use manual choice or retake the photo. Unsupported municipal cases return `unknown_rule`.
 
-## Taxonomy v1 (12 classes)
+## Taxonomy
 
-`paper`, `cardboard`, `carton_composite`, `glass`, `metal_can`, `plastic_bottle`, `plastic_container`, `plastic_film_bag`, `food_waste`, `battery`, `textile_shoes`, `other_non_recyclable`.
-
-Attributes: `soiled`, `has_cap_or_lid`, `glass_color` (`clear` / `green` / `brown` / `unknown`).
+The 12 image classes are in `rules/taxonomy.yaml`. In addition to the original fields (`soiled`, `has_cap_or_lid`, `glass_color`), `is_black_plastic` and `has_metallic_layer` were added because Cambridge rules distinguish those cases. These are rule attributes, not verified model outputs; the UI must ask the person and the model card remains clear that attribute inference is not implemented.
 
 ## API
 
-| Endpoint | Purpose |
-|----------|---------|
-| `POST /api/classify` | image -> predictions, `abstain`, `tau`, `model_version` |
-| `POST /api/decide` | municipality + item + attributes -> `ok` / `need_info` / `unknown_rule`, bin, instruction, citation, questions |
-| `GET /api/municipalities` | list of cities |
-| `GET /api/compare` | same item across cities |
-| `GET /api/health` | health check |
+| Method and endpoint | Purpose |
+|---|---|
+| `GET /api/health` | rules loaded and classifier availability |
+| `GET /api/municipalities` | city slugs and scope caveats |
+| `POST /api/decide` | municipality + taxonomy item + attributes -> `ok`, `need_info`, or `unknown_rule` |
+| `POST /api/compare` | same item and attributes against every configured city |
+| `POST /api/predict` | optional multipart image inference; 503 until all model artifacts/runtime are valid; abstains below `τ` |
 
-Full examples: see the team plan, section 0.3. Owner of this file: role C (role A created the stub).
+Run with `uvicorn backend.app.main:app --reload`; OpenAPI docs are at `/docs`. The static manual UI is served at `/`.

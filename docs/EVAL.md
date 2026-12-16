@@ -1,15 +1,21 @@
-# Evaluation
+# Evaluation plan and current status
 
-> Generated from the scripts in `ml/src/` (role B). This file is the single source of truth for every number in the text and the video. Do not edit numbers by hand.
+## Current status (2026-12-16)
 
-Status: **not yet evaluated.** The test set is opened once, after MODEL FREEZE (Thursday 17 December, 12:00 Italian time).
+No real photo has been collected (team-confirmed). There is no model, no labelled benchmark, no calibration set, and no prediction result. Consequently all model metrics are **not measured**; no placeholder or synthetic metric is published as a project result.
 
-| Metric | Value (95% CI) | Date |
-|--------|----------------|------|
-| Accuracy | [DATA MISSING] | |
-| Confident-but-wrong rate at tau | [DATA MISSING] | |
-| ECE before temperature scaling | [DATA MISSING] | |
-| ECE after temperature scaling | [DATA MISSING] | |
-| Right-bin rate vs location-agnostic baseline | [DATA MISSING] | |
+## Rule-engine verification
 
-Risk-coverage curve: [DATA MISSING]
+`rules/golden_cases.csv` is a deterministic, human-authored rules-engine test fixture. It does not contain images or model labels. CI checks these rule outcomes, each YAML schema, citation identifiers, quote length, and explicit abstention/unknown cases. The count of deterministic cases is reported separately from the 120-object photographic benchmark.
+
+## Planned photographic benchmark
+
+- 36 calibration objects × 3 views = 108 images, used only to fit temperature `T` and confidence threshold `τ`.
+- 84 test objects × 3 views = 252 images, reserved for one final evaluation after the classifier, rules and threshold are frozen.
+- Total: 120 physical objects / 360 views. Every view of an object stays in one split; each object is checked by a second human labeler.
+
+## Metrics to report when data exist
+
+Report top-1 accuracy and macro-F1 with object-clustered 95% confidence intervals; the confusion matrix by class; calibration NLL and ECE; `T`; `τ`; coverage/answer rate; selective accuracy among answered cases; and confident-wrong rate among all test examples. Record sample/object counts and per-class support next to each metric. Report rule-engine coverage separately: source-verified classes/cases, `need_info` rate and `unknown_rule` rate.
+
+Metrics must be computed only after human labels are checked. Do not repeatedly inspect the test set or tune the model/threshold against it. If the model cannot reach the predeclared target, report the observed outcome honestly and preserve abstention rather than claiming a target was achieved.

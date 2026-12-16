@@ -1,0 +1,172 @@
+municipality: rieti
+name: Rieti (ASM door-to-door zones described in the linked leaflet)
+country: IT
+language: it
+scope: The material rules below are drawn from ASM’s linked Terminillo door-to-door leaflet. ASM lists 2026 calendars
+  for the Velino and Terminillo zones, but the linked leaflet is undated and does not prove identical rules for
+  every address, the historic centre, or every collection mode. Confirm local instructions by address.
+sources:
+- id: asm-zona-terminillo
+  title: ASM Rieti, Porta a Porta Terminillo — opuscolo informativo
+  url: https://www.asmrieti.it/images/pdf/portaporta/Porta%20a%20Porta%20Terminillo%20opuscolo.pdf
+  retrieved: '2026-12-16'
+- id: asm-porta-a-porta-2026
+  title: ASM Rieti, Raccolta porta a porta (zone and 2026 calendars)
+  url: https://www.asmrieti.it/index.php/igiene-urbana/raccolta-porta-a-porta
+  retrieved: '2026-12-16'
+bins:
+  paper:
+    label_local: Carta (blu)
+    label_en: Paper (blue)
+    color: '#2563EB'
+    stream: paper
+  multi:
+    label_local: Plastica e metallo (sacco giallo)
+    label_en: Plastic & metal (yellow bag)
+    color: '#F59E0B'
+    stream: mixed
+  organic:
+    label_local: Organico (marrone)
+    label_en: Food waste (brown)
+    color: '#92400E'
+    stream: organic
+  glass:
+    label_local: Vetro (verde)
+    label_en: Glass (green)
+    color: '#16A34A'
+    stream: glass
+  residual:
+    label_local: Secco residuo (grigio)
+    label_en: Residual waste (grey)
+    color: '#6B7280'
+    stream: residual
+  battery_recycling:
+    label_local: Isola ecologica / centro di raccolta
+    label_en: Collection centre
+    color: '#7C3AED'
+    stream: hazardous
+coverage:
+  paper: supported
+  cardboard: supported
+  carton_composite: supported
+  glass: supported
+  metal_can: supported
+  plastic_bottle: supported
+  plastic_container: supported
+  plastic_film_bag: supported
+  food_waste: supported
+  battery: supported
+  textile_shoes: unknown
+  other_non_recyclable: supported
+rules:
+- item: paper
+  when:
+    soiled: false
+  bin: paper
+  instruction_en: Place clean paper in the blue paper container; do not use plastic bags.
+  citation:
+    doc: asm-zona-terminillo
+    page: Carta e cartone
+    quote: Imballaggi di carta
+    quote_en: Paper packaging
+- item: cardboard
+  when:
+    soiled: false
+  bin: paper
+  instruction_en: Flatten clean cardboard and place it in the blue paper container.
+  citation:
+    doc: asm-zona-terminillo
+    page: Carta e cartone
+    quote: Cartone e cartoncino
+    quote_en: Cardboard and paperboard
+- item: carton_composite
+  bin: paper
+  instruction_en: Empty and flatten the beverage carton before placing it with paper.
+  citation:
+    doc: asm-zona-terminillo
+    page: Carta e cartone
+    quote: Contenitori per bevande in Tetra Pak®
+    quote_en: Tetra Pak® beverage containers
+- item: glass
+  bin: glass
+  instruction_en: Empty glass bottles and jars and place them in the green glass container.
+  citation:
+    doc: asm-zona-terminillo
+    page: Vetro
+    quote: Bottiglie, vasetti, barattoli e contenitori in genere di vetro
+    quote_en: Bottles, small jars, jars and glass containers in general
+- item: metal_can
+  bin: multi
+  instruction_en: Place empty metal food cans and tins in the yellow plastics-and-metals bag.
+  citation:
+    doc: asm-zona-terminillo
+    page: Imballaggi in plastica e metallo
+    quote: Lattine in alluminio, barattoli in metallo
+    quote_en: Aluminium cans, metal tins
+- item: plastic_bottle
+  bin: multi
+  instruction_en: Empty and squash plastic bottles before placing them in the yellow bag.
+  citation:
+    doc: asm-zona-terminillo
+    page: Imballaggi in plastica e metallo
+    quote: Bottiglie e contenitori in plastica
+    quote_en: Plastic bottles and containers
+- item: plastic_container
+  bin: multi
+  instruction_en: Place plastic food trays and packaging containers in the yellow bag.
+  citation:
+    doc: asm-zona-terminillo
+    page: Imballaggi in plastica e metallo
+    quote: Vaschette per alimenti in plastica
+    quote_en: Plastic food trays
+- item: plastic_film_bag
+  bin: multi
+  instruction_en: Place plastic bags in the yellow plastics-and-metals bag.
+  citation:
+    doc: asm-zona-terminillo
+    page: Imballaggi in plastica e metallo
+    quote: Buste in plastica
+    quote_en: Plastic bags
+- item: food_waste
+  bin: organic
+  instruction_en: Put food scraps in the brown organic-waste container using a compostable liner.
+  citation:
+    doc: asm-zona-terminillo
+    page: Organico
+    quote: Avanzi di cibo cotti o crudi
+    quote_en: Leftover food, cooked or raw
+- item: battery
+  bin: battery_recycling
+  instruction_en: Take spent household batteries to the Casapenta collection centre; do not put them in residual
+    waste.
+  citation:
+    doc: asm-zona-terminillo
+    page: Isola ecologica di Casapenta
+    quote: Pile e batterie esauste
+    quote_en: Spent batteries and accumulators
+- item: other_non_recyclable
+  bin: residual
+  instruction_en: Use the grey residual-waste container only for items that cannot be separately collected.
+  citation:
+    doc: asm-zona-terminillo
+    page: Secco residuo
+    quote: Tutto ciò che non può essere differenziato
+    quote_en: Everything that cannot be separately collected
+unknown_rules:
+- item: cardboard
+  when:
+    soiled: true
+  reason: ASM excludes heavily food-soiled paper/cardboard from the paper stream, but the reviewed guidance does
+    not establish a reliable destination for all soiled pizza boxes.
+- item: paper
+  when:
+    soiled: true
+  reason: The leaflet mentions greasy paper with organic waste and also excludes paper heavily soiled with food;
+    the single boolean attribute does not resolve that distinction.
+- item: textile_shoes
+  reason: No current, item-specific textile/shoe stream was confirmed in the reviewed Rieti/ASM sources.
+limitations:
+- Only the scope stated above is supported.
+- The taxonomy’s soiled attribute cannot distinguish mildly greasy paper from heavily food-soiled paper; ambiguous
+  cases return unknown_rule.
+- Glass cap handling and colour sorting are not specified in the reviewed leaflet.

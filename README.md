@@ -1,57 +1,60 @@
 # Bin-Truth
 
-**Snap a photo, get the right bin for YOUR city's rules.**
+**Cited disposal guidance for the bin rules of your municipality.** A manual, rules-based prototype is now in the repository; image classification is not ready because the team has collected zero real photos.
 
 Built for Arbiter Hacks V1 · Theme Track: *Rethinking Waste*.
 
-- Live app: _[link coming soon]_
-- Demo video: _[link coming soon]_
-- Devpost: _[link coming soon]_
+## Current status (16 Dec 2026)
 
-> Status: work in progress (sprint 14-20 December 2026). Numbers on this page come only from `docs/EVAL.md`.
+- Three official-source rule registries are prepared: Rieti (limited to the ASM door-to-door zones described in its leaflet), Rome, and Cambridge, England.
+- A deterministic rules engine, API, manual lookup UI, citation validator, rule fixtures and CI test workflow have been added on the recovery branch.
+- **Photos collected: 0.** There is no trained model, labels file, calibration, prediction, benchmark score, or impact result. `/api/predict` fails closed until genuine model artifacts are added.
+- Rule sources have been read online, but the role A/D members must perform final line-by-line review, especially on Roma’s FAQ page, whose content extractor did not return the page text.
+- Devpost has not been edited or submitted, as directed by the team.
 
-## The problem
+## Why this project
 
-Recognising the material of a waste item is not enough. Disposal rules change from one municipality to another: beverage cartons, greasy pizza boxes, glass with caps. Generic apps say "recyclable" and stop there, so the item can end up in the wrong bin.
+A material label alone does not determine what a person should do: local collection systems and item conditions vary. Bin-Truth keeps visual class recognition separate from cited local rules. It asks for attributes when the answer changes and abstains where a source does not provide a defensible answer.
 
-## What Bin-Truth does
+## What is implemented vs. planned
 
-1. **Calibrated vision.** An image classifier with 12 classes and calibrated probabilities (temperature scaling).
-2. **Rules registry.** One YAML file per municipality. Every rule cites the official document and page.
-3. **Adaptive questions.** The app asks only what changes the answer in that city (for example: "is it greasy?").
-4. **Abstention.** Below a confidence threshold the app says "I'm not sure" and asks for a second photo or a manual choice.
-
-The **Compare** screen shows the same item with the right bin in three different cities.
+| Component | Status |
+|---|---|
+| Municipal rules and normalized streams | Prepared for three cities; final human source review pending |
+| `ok` / `need_info` / `unknown_rule` rules engine | Implemented with unit tests |
+| API, city comparison and manual lookup UI | Implemented for local use |
+| ONNX serving adapter | Prepared; unavailable without verified model, labels and calibration files |
+| Training/calibration scripts | Prepared; not run because no photos/logits exist |
+| Photo benchmark and human labels | Not started (0 photos) |
+| Demo video, impact/accuracy claims, Devpost submission | Deferred; no fabricated figures |
 
 ## Repository layout
 
-```
-README.md  LICENSE  MODEL_CARD.md  Dockerfile
-docs/        ARCHITECTURE, EVAL, DATASET, FACTS, AI_USAGE, SOURCES, ASSETS, ROADMAP
-rules/       taxonomy.yaml, municipalities/<slug>.yaml, golden_cases.csv
-benchmark/   photos/, labels.csv, README.md
-ml/          notebooks/, src/, artifacts/ (model.onnx, labels.json, calibration.json)
-backend/     app/ (FastAPI + rules engine), tests/
-web/         React + TypeScript + Tailwind PWA
+```text
+rules/        taxonomy, cited municipality YAML, deterministic golden_cases.csv
+backend/      FastAPI, rules engine, shared image preprocessing, optional ONNX adapter, tests
+web/          no-build manual lookup and city comparison prototype
+ml/           object-level split utility, calibration metrics, preparation guide
+benchmark/    protocol only; no photo labels or image data
+
+docs/         sources, dataset, evaluation, AI use, limitations and event facts
 ```
 
 ## Run locally
 
-_To be completed by role C once the backend and web app are merged._
+From the repository root:
 
-## How we used AI
+```bash
+python -m venv .venv
+. .venv/bin/activate
+pip install -r backend/requirements.txt -r ml/requirements.txt
+python scripts/validate_rules.py
+python -m pytest -q
+uvicorn backend.app.main:app --reload
+```
 
-We use AI assistants to speed up code, tests, rule drafts and text drafts. Labels, numbers, study data and every rule-to-source check are done by humans. Details per area: [`docs/AI_USAGE.md`](docs/AI_USAGE.md).
+Open `http://127.0.0.1:8000`. Select a category and city; the API returns an evidenced bin, follow-up questions, or `unknown_rule`. `/docs` shows the API schema. The classifier status remains unavailable until `ml/artifacts/model.onnx`, `labels.json`, and verified `calibration.json` are supplied.
 
-## Documentation
+## Data and evidence integrity
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Evaluation](docs/EVAL.md)
-- [Dataset](docs/DATASET.md)
-- [Sources](docs/SOURCES.md)
-- [Assets and credits](docs/ASSETS.md)
-- [Roadmap](docs/ROADMAP.md)
-
-## License
-
-Code: MIT (see `LICENSE`).
+Read [`docs/DATASET.md`](docs/DATASET.md), [`docs/EVAL.md`](docs/EVAL.md), and [`docs/SOURCES.md`](docs/SOURCES.md). `rules/golden_cases.csv` is a set of deterministic policy-engine fixtures; it is not a photographic benchmark and must not be used as ML training or evaluation data.

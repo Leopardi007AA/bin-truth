@@ -1,0 +1,211 @@
+municipality: cambridge
+name: Cambridge (England)
+country: GB
+language: en
+scope: Greater Cambridge Shared Waste serves Cambridge and South Cambridgeshire. Weekly food waste collections started
+  in 2026 for all households except bespoke underground collection systems; check local service/calendar. Battery
+  instructions differ for shared flats versus houses with wheelie bins.
+sources:
+- id: gcw-bins
+  title: Greater Cambridge Shared Waste, What are your bins for?
+  url: https://www.greatercambridgewaste.org/what-are-your-bins-for
+  retrieved: '2026-12-16'
+- id: gcw-items
+  title: Greater Cambridge Shared Waste, What goes in which bin?
+  url: https://www.greatercambridgewaste.org/residents/what-goes-in-which-bin
+  retrieved: '2026-12-16'
+- id: cam-recycling-points
+  title: Cambridge City Council, Find a recycling point
+  url: https://www.cambridge.gov.uk/recycling-points
+  retrieved: '2026-12-16'
+- id: gcw-food
+  title: Greater Cambridge Shared Waste, Weekly food waste collections
+  url: https://www.greatercambridgewaste.org/food-waste/weekly-food-waste-collections
+  retrieved: '2026-12-16'
+bins:
+  blue:
+    label_local: Blue mixed recycling bin
+    label_en: Blue mixed recycling bin
+    color: '#2563EB'
+    stream: mixed
+  black:
+    label_local: Black residual bin
+    label_en: Black residual bin
+    color: '#111827'
+    stream: residual
+  food:
+    label_local: Silver food caddy / shared food bin
+    label_en: Silver food caddy / shared food bin
+    color: '#94A3B8'
+    stream: organic
+  battery_collection:
+    label_local: Battery collection (bag on bin lid or local point)
+    label_en: Battery collection (bag on bin lid or local point)
+    color: '#7C3AED'
+    stream: hazardous
+  textile_point:
+    label_local: Textile recycling point
+    label_en: Textile recycling point
+    color: '#BE123C'
+    stream: textile
+coverage:
+  paper: supported
+  cardboard: supported
+  carton_composite: supported
+  glass: supported
+  metal_can: supported
+  plastic_bottle: supported
+  plastic_container: supported
+  plastic_film_bag: supported
+  food_waste: supported
+  battery: supported
+  textile_shoes: supported
+  other_non_recyclable: supported
+rules:
+- item: paper
+  bin: blue
+  instruction_en: Put clean paper in the blue mixed-recycling bin.
+  citation:
+    doc: gcw-bins
+    page: What can go in my blue bin? — Yes
+    quote: Paper, newspapers, magazines and envelopes
+- item: cardboard
+  when:
+    soiled: false
+  bin: blue
+  instruction_en: Put clean, dry cardboard in the blue bin; flatten large boxes.
+  citation:
+    doc: gcw-items
+    page: Cardboard — Blue Bin
+    quote: All types of clean and dry cardboard are accepted in the blue bin.
+- item: cardboard
+  when:
+    soiled: true
+  bin: black
+  instruction_en: Put dirty or food-soiled cardboard packaging in the black bin.
+  citation:
+    doc: gcw-items
+    page: Plastic film, bags and wrappers — Black Bin
+    quote: Very dirty items and those with food left inside should either be cleaned before recycling or put in
+      the black bin.
+- item: carton_composite
+  bin: blue
+  instruction_en: Rinse and squash the beverage carton, then replace its cap before recycling.
+  citation:
+    doc: gcw-bins
+    page: What can go in my blue bin? — Yes
+    quote: Cartons (for example, Tetra Pak)
+- item: glass
+  bin: blue
+  instruction_en: Place empty glass bottles and jars in the blue mixed-recycling bin.
+  citation:
+    doc: gcw-bins
+    page: What can go in my blue bin? — Yes
+    quote: Glass jars and bottles
+- item: metal_can
+  bin: blue
+  instruction_en: Empty food and drink cans before placing them in the blue bin.
+  citation:
+    doc: gcw-bins
+    page: What can go in my blue bin? — Yes
+    quote: Food and drinks cans
+- item: plastic_bottle
+  when:
+    is_black_plastic: false
+  bin: blue
+  instruction_en: Recycle plastic bottles in the blue bin; black plastic is excluded.
+  citation:
+    doc: gcw-bins
+    page: What can go in my blue bin? — Yes
+    quote: Plastic bottles, pots, tubs and trays (excluding any black plastic which cannot currently be recycled)
+- item: plastic_bottle
+  when:
+    is_black_plastic: true
+  bin: black
+  instruction_en: Put non-recyclable black plastic in the black residual bin.
+  citation:
+    doc: gcw-bins
+    page: Blue-bin exclusion / black-bin purpose
+    quote: Black bin - non-recyclable and non-compostable material
+- item: plastic_container
+  when:
+    is_black_plastic: false
+  bin: blue
+  instruction_en: Recycle accepted plastic pots, tubs and trays in the blue bin; black plastic is excluded.
+  citation:
+    doc: gcw-bins
+    page: What can go in my blue bin? — Yes
+    quote: Plastic bottles, pots, tubs and trays (excluding any black plastic which cannot currently be recycled)
+- item: plastic_container
+  when:
+    is_black_plastic: true
+  bin: black
+  instruction_en: Put non-recyclable black plastic in the black residual bin.
+  citation:
+    doc: gcw-bins
+    page: Blue-bin exclusion / black-bin purpose
+    quote: Black bin - non-recyclable and non-compostable material
+- item: plastic_film_bag
+  when:
+    soiled: false
+    has_metallic_layer: false
+  bin: blue
+  instruction_en: Only clean, empty, non-metallic plastic bags and film go in the blue bin.
+  citation:
+    doc: gcw-bins
+    page: What can go in my blue bin? — Yes
+    quote: 'Non-metallic plastic packets or wrappers, for example: bread bags, pasta bags'
+- item: plastic_film_bag
+  when:
+    soiled: true
+    has_metallic_layer: false
+  bin: black
+  instruction_en: Put very dirty or food-soiled, non-metallic plastic packaging in the black bin.
+  citation:
+    doc: gcw-items
+    page: Plastic film, bags and wrappers — Black Bin
+    quote: Very dirty items and those with food left inside should either be cleaned before recycling or put in
+      the black bin.
+- item: food_waste
+  bin: food
+  instruction_en: Use the silver food caddy or shared food-waste bin; do not put packaging in it.
+  citation:
+    doc: gcw-food
+    page: What you can put in your food waste caddy
+    quote: all uneaten food and plate scrapings
+- item: battery
+  bin: battery_collection
+  instruction_en: Never put batteries inside a bin; for eligible household service, bag them and place on top of
+    a wheelie-bin lid.
+  citation:
+    doc: gcw-bins
+    page: What can go in my blue bin? — battery guidance
+    quote: put them in a small tied plastic bag and place it loosely on top of your blue, green or black bin lid
+- item: textile_shoes
+  bin: textile_point
+  instruction_en: Take clean, dry textiles and shoes to a local recycling point; pillows and duvets are excluded.
+  citation:
+    doc: cam-recycling-points
+    page: Locations and Types of Waste
+    quote: Clean, dry textiles (incl. worn-out clothes) and shoes. No pillows or duvets.
+- item: other_non_recyclable
+  bin: black
+  instruction_en: Put non-recyclable and non-compostable household waste in the black bin.
+  citation:
+    doc: gcw-bins
+    page: What can go in my black bin? — Yes
+    quote: General household non-recyclable and non-compostable material waste
+unknown_rules:
+- item: plastic_film_bag
+  when:
+    has_metallic_layer: true
+  reason: Metallic film is excluded from the blue bin; the reviewed council source points to specialist supermarket
+    collection, not a household bin.
+limitations:
+- Glass color is not a deciding field for the documented blue-bin stream.
+- The soiled boolean cannot represent how dirty an item is or whether it can first be cleaned; black-bin advice
+  applies to very dirty/food-left items.
+- Battery collection for flats/shared accommodation is different; use the service-specific instructions, not the
+  wheelie-bin-lid method.
+- The registry must ask whether plastic is black and whether film has a metallic layer; neither attribute is inferred
+  by the current ML classifier.

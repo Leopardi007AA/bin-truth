@@ -1,24 +1,7 @@
-# How we used AI
+# AI use and human-review boundaries
 
-Method: **AI proposes, humans verify.** Every file in this repository can be explained by at least one team member. One line per area, not every prompt.
+AI assistants were used to help inspect the repository and team guides, draft implementation code/tests, and structure a first pass of the municipality rule YAML from official source material. The online page/PDF text was checked against official city/waste-service sources during preparation on 2026-12-16. This is **not a claim that role A or D has completed the final manual sign-off**: a team member must still verify each live citation and applicability to the relevant address/service before submission. AMA’s specific paper FAQ could not be retrieved by the text extractor in this session; manually open that source and re-confirm the exact quotation before public release.
 
-| Area | Tool used | Purpose | What humans verified |
-|------|-----------|---------|----------------------|
-| Web interface code | [tool name] | Draft React/Tailwind screens from the screen spec | Ran it, read every file, reviewed in a pull request |
-| Backend, tests, CI, utility scripts | [tool name] | Draft code and tests | Tests run green; code reviewed by a second person |
-| Rule drafts (YAML) | [tool name] | Draft rules from official documents | Every rule checked page by page against the official document |
-| Golden test cases | [tool name] | Generate from finished YAML | Spot check against the source |
-| Text drafts (README, Devpost, model card, dataset) | [tool name] | Draft from `docs/FACTS.md` | Facts and numbers checked against `docs/EVAL.md` and the study |
-| English check and subtitles | [tool name] | Language corrections, SRT draft | Timing and meaning checked by a person |
+AI was not used to create, infer, or label benchmark photographs; no synthetic benchmark images or model metrics were created. All `rules/golden_cases.csv` rows are deterministic rule-engine fixtures, not image labels. Any future benchmark ground truth must be assigned and independently checked by people on the team.
 
-## Not done with AI
-
-- Benchmark labels (so the evaluation is not circular)
-- All numbers and results (taken only from `results.json`, `docs/EVAL.md` and the volunteer study)
-- Verification of rules against official documents
-- Volunteer study data
-- Method decisions: data split, when the test set is opened, choice of the threshold tau
-- Sources, citations and statistics about the problem
-- No personal data, keys or secrets are pasted into chatbots
-
-_Update the tool names and add areas as the work evolves._
+No image classifier was trained in this recovery because the team reports that real image collection is at zero. The model card and evaluation docs explicitly mark weights, labels, calibration and performance results as absent. No Devpost changes or technical account creation for roles B/C were made.
