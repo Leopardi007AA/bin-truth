@@ -13,6 +13,10 @@ sources:
   title: AMA Roma, Plastica e metalli
   url: https://www.amaroma.it/it/dove-si-butta/6479-plastica-e-metalli
   retrieved: '2026-12-16'
+- id: ama-glass
+  title: AMA Roma, Vetro
+  url: https://www.amaroma.it/it/dove-si-butta/6485-vetro
+  retrieved: '2026-12-16'
 - id: ama-paper-faq
   title: 'AMA Roma, FAQ: Cosa va nella carta e cartone'
   url: https://www.amaroma.it/it/contatti-e-segnalazioni/faq-domande-frequenti/1611-cosa-va-nella-carta-e-cartone
@@ -114,12 +118,13 @@ rules:
     quote_en: beverage cartons
 - item: glass
   bin: glass
-  instruction_en: Place empty glass bottles and jars in the green glass container, without bags.
+  instruction_en: Place only empty glass packaging bottles and jars in the green container
+    without a bag; remove plastic, cork or metal caps and sort them separately.
   citation:
-    doc: ama-territory
-    page: Cassonetti stradali — Cosa buttare
-    quote: 'Verde: vetro'
-    quote_en: 'Green: glass'
+    doc: ama-glass
+    page: Cosa buttare / Comportamenti da seguire
+    quote: Rimuovi i tappi in plastica, sughero o metallo e differenziali correttamente
+    quote_en: Remove plastic, cork or metal caps and sort them correctly
 - item: metal_can
   bin: multi
   instruction_en: Empty metal packaging and cans and place them in the yellow plastics-and-metals container.
@@ -187,8 +192,8 @@ rules:
     quote_en: 'Grey: residual waste'
 unknown_rules: []
 limitations:
-- The detailed AMA paper and glass landing pages were not extractable during this review; the direct official overview
-  page verifies the main streams, and the FAQ is cited for pizza boxes/cartons.
+- The paper FAQ returned inconsistent extracts during review: one direct fetch lists pizza boxes clean or greasy and beverage cartons, while another returned the general FAQ contact section. Recheck that page before relying on those item-specific exceptions in public guidance.
+- The glass page directly confirms the green glass stream, packaging-only scope, cap removal and no-bag instruction.
 - Only packaging belongs in the yellow plastic-and-metals stream; the taxonomy assumes these package classes refer
   to packaging.
 - Check the specific address for street versus door-to-door collection.

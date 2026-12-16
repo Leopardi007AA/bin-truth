@@ -53,6 +53,14 @@ def test_rome_pizza_box_rule_has_distinct_source_citation():
     assert result["citation"]["doc"] == "ama-paper-faq"
 
 
+def test_rome_glass_rule_cites_cap_removal_guidance():
+    result = decide(RULES["rome"], "glass")
+    assert result["status"] == "ok"
+    assert result["bin"]["id"] == "glass"
+    assert result["citation"]["doc"] == "ama-glass"
+    assert "remove plastic, cork or metal caps" in result["instruction_en"]
+
+
 def test_invalid_attribute_is_rejected():
     with pytest.raises(ValueError, match="unknown attribute"):
         decide(RULES["rome"], "glass", {"made_up": True})
