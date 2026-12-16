@@ -59,3 +59,15 @@ cambridge,glass,,True,brown,,,ok,blue,documented glass jars and bottles share th
 cambridge,glass,,True,unknown,,,ok,blue,documented glass jars and bottles share the blue stream
 rome,glass,,False,unknown,,,ok,glass,overview identifies the green glass stream
 rome,glass,,True,unknown,,,ok,glass,overview identifies the green glass stream
+rieti,glass,,False,clear,,,ok,glass,color and cap are not destination branches in this municipal registry
+rieti,glass,,True,clear,,,ok,glass,color and cap are not destination branches in this municipal registry
+rieti,glass,,False,green,,,ok,glass,color and cap are not destination branches in this municipal registry
+rieti,glass,,True,green,,,ok,glass,color and cap are not destination branches in this municipal registry
+rieti,glass,,False,brown,,,ok,glass,color and cap are not destination branches in this municipal registry
+rieti,glass,,True,brown,,,ok,glass,color and cap are not destination branches in this municipal registry
+rome,glass,,False,clear,,,ok,glass,color and cap are not destination branches in this municipal registry
+rome,glass,,True,clear,,,ok,glass,color and cap are not destination branches in this municipal registry
+rome,glass,,False,green,,,ok,glass,color and cap are not destination branches in this municipal registry
+rome,glass,,True,green,,,ok,glass,color and cap are not destination branches in this municipal registry
+rome,glass,,False,brown,,,ok,glass,color and cap are not destination branches in this municipal registry
+rome,glass,,True,brown,,,ok,glass,color and cap are not destination branches in this municipal registry
