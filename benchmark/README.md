@@ -1,10 +1,9 @@
-# Benchmark
+# Photo benchmark — protocol and current status
 
-Our own photo benchmark. Owner: role D. Protocol and label sheet details are in the team plan.
+**Current status (16 Dec 2026): 0 real objects / 0 photos / 0 human labels.** The benchmark has not started. No synthetic images, labels, or model metrics are used to fill the gap.
 
-- 120 real objects: 84 for the final test, 36 for calibration.
-- 3 photos per object (360 photos in total), taken by the four team members.
-- `labels.csv`: one row per photo with object ID, class, attributes (`soiled`, `has_cap_or_lid`, `glass_color`), split (`test` or `calib`), photographer.
-- Labels are made by humans, then checked by a second person on a sample.
-- Split by object. The test set is opened once, after MODEL FREEZE.
-- EXIF data removed; no faces, plates or addresses in any photo.
+The planned benchmark comprises 120 physical items: 36 calibration objects and 84 final-test objects, photographed from three views each (108 calibration images and 252 test images; 360 total). Every view of one object remains in the same split. Labels are assigned by a human and checked by another team member. The test set is opened once only after model/rule/threshold freeze.
+
+Record each photograph in the Drive sheet with `photo_id, object_id, split, person, item, soiled, has_cap_or_lid, glass_color, is_black_plastic, has_metallic_layer, background, lighting, notes, checked_by`. Do not commit real photo files, faces, addresses or other personal data. Remove EXIF/GPS metadata before shared processing.
+
+`rules/golden_cases.csv` is not a photo-label file and cannot be used for ML training/evaluation. Follow [`docs/DATASET.md`](../docs/DATASET.md) for split/calibration rules.

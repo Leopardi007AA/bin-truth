@@ -1,0 +1,194 @@
+municipality: rome
+name: Roma
+country: IT
+language: it
+scope: AMA describes both street-bin and door-to-door collection; bin access and pickup mode vary by area. This
+  registry encodes the broad streams and cited exceptions, not a building-specific collection calendar.
+sources:
+- id: ama-territory
+  title: AMA Roma, Raccolta sul territorio
+  url: https://www.amaroma.it/it/servizi/raccolta-sul-territorio
+  retrieved: '2026-12-16'
+- id: ama-plastic-metal
+  title: AMA Roma, Plastica e metalli
+  url: https://www.amaroma.it/it/dove-si-butta/6479-plastica-e-metalli
+  retrieved: '2026-12-16'
+- id: ama-paper-faq
+  title: 'AMA Roma, FAQ: Cosa va nella carta e cartone'
+  url: https://www.amaroma.it/it/contatti-e-segnalazioni/faq-domande-frequenti/1611-cosa-va-nella-carta-e-cartone
+  retrieved: '2026-12-16'
+- id: ama-batteries
+  title: AMA Roma, Contenitori pile e batterie esauste
+  url: https://www.amaroma.it/it/servizi/contenitori-pile-e-batterie-esauste
+  retrieved: '2026-12-16'
+- id: ama-textiles
+  title: AMA Roma, Contenitori tessili, abiti e accessori usati
+  url: https://www.amaroma.it/servizi/contenitori-tessili-abiti-e-accessori-di-abbigliamento-usati
+  retrieved: '2026-12-16'
+bins:
+  paper:
+    label_local: Carta e cartone (blu)
+    label_en: Paper & cardboard (blue)
+    color: '#2563EB'
+    stream: paper
+  multi:
+    label_local: Plastica e metalli (giallo)
+    label_en: Plastic & metals (yellow)
+    color: '#F59E0B'
+    stream: mixed
+  organic:
+    label_local: Organico (marrone)
+    label_en: Food waste (brown)
+    color: '#92400E'
+    stream: organic
+  glass:
+    label_local: Vetro (verde)
+    label_en: Glass (green)
+    color: '#16A34A'
+    stream: glass
+  residual:
+    label_local: Indifferenziato (grigio)
+    label_en: Residual waste (grey)
+    color: '#6B7280'
+    stream: residual
+  battery_recycling:
+    label_local: Contenitore pile / centro di raccolta
+    label_en: Battery collection point
+    color: '#7C3AED'
+    stream: hazardous
+  textile_recycling:
+    label_local: Contenitore tessili
+    label_en: Textile collection container
+    color: '#BE123C'
+    stream: textile
+coverage:
+  paper: supported
+  cardboard: supported
+  carton_composite: supported
+  glass: supported
+  metal_can: supported
+  plastic_bottle: supported
+  plastic_container: supported
+  plastic_film_bag: supported
+  food_waste: supported
+  battery: supported
+  textile_shoes: supported
+  other_non_recyclable: supported
+rules:
+- item: paper
+  bin: paper
+  instruction_en: Place paper packaging in the blue paper-and-cardboard stream.
+  citation:
+    doc: ama-territory
+    page: Cassonetti stradali — Cosa buttare
+    quote: imballaggi e contenitori in carta e cartone
+    quote_en: paper and cardboard packaging and containers
+- item: cardboard
+  when:
+    soiled: false
+  bin: paper
+  instruction_en: Place cardboard packaging in the blue paper-and-cardboard stream; follow the local collection
+    method.
+  citation:
+    doc: ama-territory
+    page: Cassonetti stradali — Cosa buttare
+    quote: imballaggi e contenitori in carta e cartone
+    quote_en: paper and cardboard packaging and containers
+- item: cardboard
+  when:
+    soiled: true
+  bin: paper
+  instruction_en: AMA’s FAQ lists pizza boxes, including greasy ones, with paper and cardboard.
+  citation:
+    doc: ama-paper-faq
+    page: 'FAQ: carta e cartone'
+    quote: cartone della pizza, sia pulito sia unto
+    quote_en: pizza box, whether clean or greasy
+- item: carton_composite
+  bin: paper
+  instruction_en: Put beverage cartons in the paper-and-cardboard stream as specified by AMA.
+  citation:
+    doc: ama-paper-faq
+    page: 'FAQ: carta e cartone'
+    quote: cartoni per bevande
+    quote_en: beverage cartons
+- item: glass
+  bin: glass
+  instruction_en: Place empty glass bottles and jars in the green glass container, without bags.
+  citation:
+    doc: ama-territory
+    page: Cassonetti stradali — Cosa buttare
+    quote: 'Verde: vetro'
+    quote_en: 'Green: glass'
+- item: metal_can
+  bin: multi
+  instruction_en: Empty metal packaging and cans and place them in the yellow plastics-and-metals container.
+  citation:
+    doc: ama-plastic-metal
+    page: Cosa buttare
+    quote: lattine
+    quote_en: cans
+- item: plastic_bottle
+  bin: multi
+  instruction_en: Empty plastic packaging bottles and place them in the yellow container.
+  citation:
+    doc: ama-plastic-metal
+    page: Le basi / Cosa buttare
+    quote: solo imballaggi
+    quote_en: packaging only
+- item: plastic_container
+  bin: multi
+  instruction_en: Only plastic packaging containers go in the yellow container; non-packaging objects are excluded.
+  citation:
+    doc: ama-plastic-metal
+    page: Le basi / Cosa non buttare
+    quote: solo imballaggi
+    quote_en: packaging only
+- item: plastic_film_bag
+  bin: multi
+  instruction_en: Place plastic packaging bags in the yellow plastics-and-metals container.
+  citation:
+    doc: ama-plastic-metal
+    page: Cosa buttare
+    quote: buste e sacchetti
+    quote_en: bags and sacks
+- item: food_waste
+  bin: organic
+  instruction_en: Put food scraps in the brown organic-waste stream using a compostable bag.
+  citation:
+    doc: ama-territory
+    page: Cassonetti stradali — Cosa buttare
+    quote: 'Marrone: scarti alimentari e organici'
+    quote_en: 'Brown: food scraps and organic waste'
+- item: battery
+  bin: battery_recycling
+  instruction_en: Use a dedicated battery collection container or collection centre; never use household recycling
+    bins.
+  citation:
+    doc: ama-batteries
+    page: Cosa puoi conferire
+    quote: contenitori presenti sul territorio
+    quote_en: containers located across the territory
+- item: textile_shoes
+  bin: textile_recycling
+  instruction_en: Place clean, dry textiles and shoes in a dedicated textile collection container, in a closed bag.
+  citation:
+    doc: ama-textiles
+    page: Cosa puoi conferire
+    quote: asciutti e puliti
+    quote_en: dry and clean
+- item: other_non_recyclable
+  bin: residual
+  instruction_en: Place non-separable residual waste in the grey residual-waste container.
+  citation:
+    doc: ama-territory
+    page: Cassonetti stradali — Cosa buttare
+    quote: 'Grigio: indifferenziato'
+    quote_en: 'Grey: residual waste'
+unknown_rules: []
+limitations:
+- The detailed AMA paper and glass landing pages were not extractable during this review; the direct official overview
+  page verifies the main streams, and the FAQ is cited for pizza boxes/cartons.
+- Only packaging belongs in the yellow plastic-and-metals stream; the taxonomy assumes these package classes refer
+  to packaging.
+- Check the specific address for street versus door-to-door collection.

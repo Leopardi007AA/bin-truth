@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Bin-Truth private datasets, runs and local artifacts
+benchmark/photos/*
+!benchmark/photos/.gitkeep
+benchmark/labels.csv
+ml/data/
+ml/runs/
+ml/artifacts/*
+!ml/artifacts/.gitkeep
+train_extra/
+raw/
+*.npy
+*.logits
+results.json

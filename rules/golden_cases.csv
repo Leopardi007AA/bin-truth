@@ -1,0 +1,61 @@
+municipality,item,soiled,has_cap_or_lid,glass_color,is_black_plastic,has_metallic_layer,expected_status,expected_bin,note
+rieti,paper,,,,,,need_info,,requires additional condition(s)
+rieti,cardboard,,,,,,need_info,,requires additional condition(s)
+rieti,carton_composite,,,,,,ok,paper,
+rieti,glass,,,,,,ok,glass,
+rieti,metal_can,,,,,,ok,multi,
+rieti,plastic_bottle,,,,,,ok,multi,
+rieti,plastic_container,,,,,,ok,multi,
+rieti,plastic_film_bag,,,,,,ok,multi,
+rieti,food_waste,,,,,,ok,organic,
+rieti,battery,,,,,,ok,battery_recycling,
+rieti,textile_shoes,,,,,,unknown_rule,,unsupported in cited scope
+rieti,other_non_recyclable,,,,,,ok,residual,
+rome,paper,,,,,,ok,paper,
+rome,cardboard,,,,,,ok,paper,
+rome,carton_composite,,,,,,ok,paper,
+rome,glass,,,,,,ok,glass,
+rome,metal_can,,,,,,ok,multi,
+rome,plastic_bottle,,,,,,ok,multi,
+rome,plastic_container,,,,,,ok,multi,
+rome,plastic_film_bag,,,,,,ok,multi,
+rome,food_waste,,,,,,ok,organic,
+rome,battery,,,,,,ok,battery_recycling,
+rome,textile_shoes,,,,,,ok,textile_recycling,
+rome,other_non_recyclable,,,,,,ok,residual,
+cambridge,paper,,,,,,ok,blue,
+cambridge,cardboard,,,,,,need_info,,requires additional condition(s)
+cambridge,carton_composite,,,,,,ok,blue,
+cambridge,glass,,,,,,ok,blue,
+cambridge,metal_can,,,,,,ok,blue,
+cambridge,plastic_bottle,,,,,,need_info,,requires additional condition(s)
+cambridge,plastic_container,,,,,,need_info,,requires additional condition(s)
+cambridge,plastic_film_bag,,,,,,need_info,,requires additional condition(s)
+cambridge,food_waste,,,,,,ok,food,
+cambridge,battery,,,,,,ok,battery_collection,
+cambridge,textile_shoes,,,,,,ok,textile_point,
+cambridge,other_non_recyclable,,,,,,ok,black,
+rieti,cardboard,False,,,,,ok,paper,clean cardboard supported; soiled pizza-box destination unresolved
+rieti,cardboard,True,,,,,unknown_rule,,clean cardboard supported; soiled pizza-box destination unresolved
+rome,cardboard,False,,,,,ok,paper,AMA FAQ explicitly includes pizza boxes whether clean or greasy
+rome,cardboard,True,,,,,ok,paper,AMA FAQ explicitly includes pizza boxes whether clean or greasy
+cambridge,cardboard,False,,,,,ok,blue,clean/dry recyclable cardboard versus very dirty/food-left packaging
+cambridge,cardboard,True,,,,,ok,black,clean/dry recyclable cardboard versus very dirty/food-left packaging
+cambridge,plastic_film_bag,False,,,,False,ok,blue,
+cambridge,plastic_film_bag,True,,,,False,ok,black,
+cambridge,plastic_bottle,,,,False,,ok,blue,
+cambridge,plastic_container,,,,False,,ok,blue,
+cambridge,plastic_bottle,,,,True,,ok,black,
+cambridge,plastic_container,,,,True,,ok,black,
+cambridge,plastic_film_bag,False,,,,False,ok,blue,metallic film is not assigned to a household bin
+cambridge,plastic_film_bag,False,,,,True,unknown_rule,,metallic film is not assigned to a household bin
+cambridge,glass,,False,clear,,,ok,blue,documented glass jars and bottles share the blue stream
+cambridge,glass,,False,green,,,ok,blue,documented glass jars and bottles share the blue stream
+cambridge,glass,,False,brown,,,ok,blue,documented glass jars and bottles share the blue stream
+cambridge,glass,,False,unknown,,,ok,blue,documented glass jars and bottles share the blue stream
+cambridge,glass,,True,clear,,,ok,blue,documented glass jars and bottles share the blue stream
+cambridge,glass,,True,green,,,ok,blue,documented glass jars and bottles share the blue stream
+cambridge,glass,,True,brown,,,ok,blue,documented glass jars and bottles share the blue stream
+cambridge,glass,,True,unknown,,,ok,blue,documented glass jars and bottles share the blue stream
+rome,glass,,False,unknown,,,ok,glass,overview identifies the green glass stream
+rome,glass,,True,unknown,,,ok,glass,overview identifies the green glass stream

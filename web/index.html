@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1516">
+  <title>Bin-Truth — local rules</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="mark">BT</div>
+      <div><p class="eyebrow">WASTE, WITHOUT GUESSWORK</p><h1>Bin-Truth</h1></div>
+      <span id="health" class="pill">Checking service…</span>
+    </header>
+    <section class="hero">
+      <p class="eyebrow">CITY RULES ARE NOT UNIVERSAL</p>
+      <h2>Choose the item.<br><em>Check your city.</em></h2>
+      <p class="lede">A cited, municipality-specific answer — or an honest “not enough information”.</p>
+      <div id="model-note" class="notice" role="status">Image recognition is not available until the team supplies real photos and a verified model. Use manual item selection below.</div>
+    </section>
+    <section class="panel">
+      <h3>Manual lookup</h3>
+      <form id="decision-form">
+        <div class="grid">
+          <label>Municipality<select id="municipality" required></select></label>
+          <label>Item category<select id="item" required></select></label>
+        </div>
+        <div id="attributes" class="attributes"></div>
+        <div class="actions"><button type="submit">Find the right stream</button><button id="compare" class="secondary" type="button">Compare all cities</button></div>
+      </form>
+    </section>
+    <section id="result" class="result" aria-live="polite" hidden></section>
+    <footer><p>Prototype status: rule engine and source records are under review. Always follow the local waste-service instructions for your address.</p><a href="/docs" target="_blank" rel="noreferrer">API docs</a></footer>
+  </main>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

@@ -2,18 +2,20 @@
 # DRAFT written by role A from the team plan. Role C owns this file: review, then freeze.
 version: 1
 attributes:
-  soiled: {type: boolean, description: "food residue, grease, or not empty"}
+  soiled: {type: boolean, description: "visible food residue, grease, or not empty; ambiguous severity must be surfaced"}
   has_cap_or_lid: {type: boolean, description: "cap or lid still on the item"}
   glass_color: {type: enum, values: [clear, green, brown, unknown]}
+  is_black_plastic: {type: boolean, description: "plastic is visibly black; only relevant where local rules distinguish it"}
+  has_metallic_layer: {type: boolean, description: "plastic film/wrapper has a metallic layer"}
 classes:
   - {id: paper, description: "loose paper, newspapers, sheets", attributes: [soiled]}
   - {id: cardboard, description: "corrugated cardboard, boxes (also pizza boxes)", attributes: [soiled]}
   - {id: carton_composite, description: "beverage and milk cartons (Tetra Pak type)", attributes: [has_cap_or_lid]}
   - {id: glass, description: "glass bottles and jars", attributes: [glass_color, has_cap_or_lid, soiled]}
   - {id: metal_can, description: "cans, tins, metal jars", attributes: [soiled, has_cap_or_lid]}
-  - {id: plastic_bottle, description: "plastic bottles", attributes: [has_cap_or_lid]}
-  - {id: plastic_container, description: "trays, tubs, yogurt pots", attributes: [soiled, has_cap_or_lid]}
-  - {id: plastic_film_bag, description: "bags, films, wrappers", attributes: [soiled]}
+  - {id: plastic_bottle, description: "plastic bottles", attributes: [has_cap_or_lid, is_black_plastic]}
+  - {id: plastic_container, description: "trays, tubs, yogurt pots", attributes: [soiled, has_cap_or_lid, is_black_plastic]}
+  - {id: plastic_film_bag, description: "bags, films, wrappers", attributes: [soiled, has_metallic_layer]}
   - {id: food_waste, description: "organic food scraps", attributes: []}
   - {id: battery, description: "batteries and small cells (special collection)", attributes: []}
   - {id: textile_shoes, description: "clothes and shoes", attributes: []}

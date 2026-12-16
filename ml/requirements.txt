@@ -1,0 +1,5 @@
+numpy>=2.0,<3
+scipy>=1.13,<2
+Pillow>=10,<14
+PyYAML>=6.0,<7
+# Training in the member's chosen Colab runtime: install a mutually compatible torch/torchvision/timm/onnx stack there.
