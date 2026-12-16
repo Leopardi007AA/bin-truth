@@ -18,7 +18,7 @@ def test_all_city_registries_pass_citation_and_schema_validation():
 def test_golden_cases_match_expected_decision():
     with (ROOT / "rules" / "golden_cases.csv").open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
-    assert len(rows) >= 50
+    assert len(rows) >= 70
     assert not any("photo" in row for row in rows)
     for row in rows:
         attrs = {}
