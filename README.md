@@ -4,11 +4,12 @@
 
 Built for Arbiter Hacks V1 · Theme Track: *Rethinking Waste*.
 
-## Current status (16 Dec 2026)
+## Current status (18 Dec 2026)
 
 - Three official-source rule registries are prepared: Rieti (limited to the ASM door-to-door zones described in its leaflet), Rome, and Cambridge, England.
 - A deterministic rules engine, API, manual lookup UI, citation validator, rule fixtures and CI test workflow have been added on the recovery branch.
 - **Photos collected: 0.** There is no trained model, labels file, calibration, prediction, benchmark score, or impact result. `/api/predict` fails closed until genuine model artifacts are added.
+- Role B's data preparation, training/ONNX export, calibration, freeze, one-shot evaluation and volunteer-bootstrap pipeline is implemented and software-tested. See [`ml/README.md`](ml/README.md) for actual run commands.
 - Rule sources have been read online, but the role A/D members must perform final line-by-line review, especially on Roma’s FAQ page, whose content extractor did not return the page text.
 - Devpost has not been edited or submitted, as directed by the team.
 
@@ -24,7 +25,7 @@ A material label alone does not determine what a person should do: local collect
 | `ok` / `need_info` / `unknown_rule` rules engine | Implemented with unit tests |
 | API, city comparison and manual lookup UI | Implemented for local use |
 | ONNX serving adapter | Prepared; unavailable without verified model, labels and calibration files |
-| Training/calibration scripts | Prepared; not run because no photos/logits exist |
+| Data preparation, training/export, calibration, freeze and evaluation | Implemented and software-tested; real runs await photos and human labels |
 | Photo benchmark and human labels | Not started (0 photos) |
 | Demo video, impact/accuracy claims, Devpost submission | Deferred; no fabricated figures |
 
@@ -34,8 +35,8 @@ A material label alone does not determine what a person should do: local collect
 rules/        taxonomy, cited municipality YAML, deterministic golden_cases.csv
 backend/      FastAPI, rules engine, shared image preprocessing, optional ONNX adapter, tests
 web/          no-build manual lookup and city comparison prototype
-ml/           object-level split utility, calibration metrics, preparation guide
-benchmark/    protocol only; no photo labels or image data
+ml/           data preparation, training/export, calibration, freeze/evaluation, Colab notebook, tests
+benchmark/    protocol and empty label template; no actual photo labels or image data
 
 docs/         sources, dataset, evaluation, AI use, limitations and event facts
 ```
@@ -47,7 +48,7 @@ From the repository root:
 ```bash
 python -m venv .venv
 . .venv/bin/activate
-pip install -r backend/requirements.txt -r ml/requirements.txt
+pip install -r backend/requirements.txt -r ml/requirements-eval.txt
 python scripts/validate_rules.py
 python -m pytest -q
 uvicorn backend.app.main:app --reload

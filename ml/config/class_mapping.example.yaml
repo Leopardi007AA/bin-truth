@@ -1,0 +1,22 @@
+# EXAMPLE ONLY: verify the actual local folder names and dataset class definitions.
+# This is not proof of any dataset's identity, version, license, or availability.
+# Taxonomy order comes from rules/taxonomy.yaml, NOT this mapping's key order.
+version: 1
+mapping:
+  paper: paper
+  cardboard: cardboard
+  brown-glass: glass
+  green-glass: glass
+  white-glass: glass
+  metal: metal_can
+  biological: food_waste
+  battery: battery
+  clothes: textile_shoes
+  shoes: textile_shoes
+  trash: other_non_recyclable
+skip:
+  plastic: >-
+    Generic public plastic mixes bottles, containers and films/bags. Skip it;
+    never automatically split it into the three taxonomy classes. Obtain those
+    classes and carton_composite from human-labelled real objects or separately
+    verified, explicitly matching source categories.

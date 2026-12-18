@@ -1,0 +1,5 @@
+-r requirements-eval.txt
+# Verified locally with torch 2.6.0 CPU / torchvision 0.21.0; Colab may retain a compatible CUDA pair.
+torch>=2.6,<3
+torchvision>=0.21,<1
+timm>=1.0,<2
