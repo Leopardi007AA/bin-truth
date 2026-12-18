@@ -54,8 +54,8 @@ class OnnxClassifier:
             self.model_version = str(calibration.get("model_version", ""))
             if not np.isfinite(self.temperature) or self.temperature <= 0:
                 raise ValueError("temperature must be finite and greater than zero")
-            if not np.isfinite(self.tau) or not (0 <= self.tau <= 1.01):
-                raise ValueError("tau must be between 0 and 1.01")
+            if not np.isfinite(self.tau) or not (0 <= self.tau <= 1 or self.tau == 1.01):
+                raise ValueError("tau must be between 0 and 1, or exactly 1.01 for always-abstain")
             if not self.model_version:
                 raise ValueError("calibration.json must name model_version")
             self.session = ort.InferenceSession(str(model), providers=["CPUExecutionProvider"])
@@ -74,16 +74,22 @@ class OnnxClassifier:
         logits = np.asarray(self.session.run([output_name], {input_name: tensor})[0])
         if logits.shape != (1, len(self.labels)):
             raise ModelUnavailable(f"Expected logits shape (1, {len(self.labels)}), got {logits.shape}")
+        if not np.isfinite(logits).all():
+            raise ModelUnavailable("Model returned non-finite logits; refusing to issue a prediction")
         probs = _softmax(logits, self.temperature)[0]
         index = int(np.argmax(probs))
         confidence = float(probs[index])
+        predictions = [{"item": self.labels[int(i)], "prob": float(probs[i])}
+                       for i in np.argsort(-probs, kind="stable")[:3]]
         if confidence < self.tau:
             return {
                 "status": "abstain", "item": None, "predicted_item": self.labels[index],
                 "confidence": confidence, "threshold": self.tau, "model_version": self.model_version,
+                "predictions": predictions, "abstain": True, "tau": self.tau,
                 "message": "Confidence is below the calibrated threshold. Retake the photo or choose the item manually.",
             }
         return {
             "status": "ok", "item": self.labels[index], "confidence": confidence,
             "threshold": self.tau, "model_version": self.model_version,
+            "predictions": predictions, "abstain": False, "tau": self.tau,
         }

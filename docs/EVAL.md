@@ -1,21 +1,29 @@
-# Evaluation plan and current status
+# Evaluation protocol and current status
 
-## Current status (2026-12-16)
+## Status on 2026-12-18
 
-No real photo has been collected (team-confirmed). There is no model, no labelled benchmark, no calibration set, and no prediction result. Consequently all model metrics are **not measured**; no placeholder or synthetic metric is published as a project result.
+The team confirmed zero collected photographs/videos. No classifier has been trained or calibrated, and the final test has not been opened. Accuracy, macro-F1, ECE, coverage, selective accuracy, confident-wrong rate and impact are **not measured**.
 
-## Rule-engine verification
+## Planned benchmark
 
-`rules/golden_cases.csv` is a deterministic, human-authored rules-engine test fixture. It does not contain images or model labels. CI checks these rule outcomes, each YAML schema, citation identifiers, quote length, and explicit abstention/unknown cases. The count of deterministic cases is reported separately from the 120-object photographic benchmark.
+Use 36 calibration objects with three views each. Reserve 84 different objects with three views each for one final test after freeze. These are planned targets, not achieved sample counts. Human ground truth must be checked by a second team member. Every object's views stay together.
 
-## Planned photographic benchmark
+## Implemented evaluation pipeline
 
-- 36 calibration objects × 3 views = 108 images, used only to fit temperature `T` and confidence threshold `τ`.
-- 84 test objects × 3 views = 252 images, reserved for one final evaluation after the classifier, rules and threshold are frozen.
-- Total: 120 physical objects / 360 views. Every view of an object stays in one split; each object is checked by a second human labeler.
+`make_logits.py` runs the actual deployed ONNX model with the same preprocessing used by the API. It saves logits, integer labels, Unicode object groups, human metadata and a hashed provenance record. Calibration logits must match the current weights and label order. Test inference requires `--open-test`, verifies `freeze.json` and writes a one-shot audit before processing.
 
-## Metrics to report when data exist
+`calibrate.py` fits temperature by held-out negative log-likelihood. It selects the lowest usable confidence threshold meeting the predeclared empirical target, including complete equal-confidence groups. The default target is 0.95 with at least 30 answered photos. If no threshold qualifies, 1.01 means always abstain. A calibration target is not a guaranteed future accuracy or confidence bound.
 
-Report top-1 accuracy and macro-F1 with object-clustered 95% confidence intervals; the confusion matrix by class; calibration NLL and ECE; `T`; `τ`; coverage/answer rate; selective accuracy among answered cases; and confident-wrong rate among all test examples. Record sample/object counts and per-class support next to each metric. Report rule-engine coverage separately: source-verified classes/cases, `need_info` rate and `unknown_rule` rate.
+`evaluate.py` verifies the freeze and test provenance before producing aggregate `results.json`, `risk_coverage.png`, `confusion.png`, `reliability.png`, and an error list for human review. The generated report is the source of truth for text and video. It reports actual sample/object counts, class support, top-1 accuracy, macro-F1, NLL/ECE before and after scaling, temperature, threshold, coverage, selective accuracy and confident-wrong rate. Confidence intervals resample physical objects, not individual correlated views. Undefined values are JSON `null`, not fabricated zeroes.
 
-Metrics must be computed only after human labels are checked. Do not repeatedly inspect the test set or tune the model/threshold against it. If the model cannot reach the predeclared target, report the observed outcome honestly and preserve abstention rather than claiming a target was achieved.
+## Municipality evaluation
+
+Source-verified right-bin ground truth must be independent of the rule engine being evaluated. If reviewed per-city ground-truth fields are absent, municipal accuracy/impact is not measured. Rule-engine agreement derived from the same YAML is not photographic evidence. Missing/unknown decisions and abstentions are tracked separately; two missing values never count as a correct bin. Attribute answers are assumed correct when evaluating predictions with recorded attributes.
+
+## Volunteer study
+
+`study_bootstrap.py` reads genuine observations with `volunteer_id,condition,correct`. Resample volunteers as clusters and preserve both conditions for each volunteer. Report sample size, baseline and app error rates, and the paired difference with a 95% bootstrap interval. No study has been conducted now.
+
+## Rule-engine tests and limitations
+
+`rules/golden_cases.csv` remains a deterministic policy fixture. Automated test counts measure software checks, not waste recognition accuracy. The photo benchmark is small, views are correlated, city scope is limited, and public-to-phone domain shift may be large. Do not tune against the final test; preserve disappointing results and explain them with real human-reviewed errors.

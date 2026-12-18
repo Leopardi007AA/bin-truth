@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "instructions": "EXAMPLE ONLY. No source has been verified or approved for use. Review the exact source version, CONTENTS/individual-image rights, any separate database license, permitted use and actual class definitions before setting human_confirmed=true. A database license does not grant the original photographers' image rights, and an MIT toolkit license does not license dataset images. Record those distinctions and any unresolved rights in the review; do not mark unresolved contents permissions confirmed. No commercial-use approval is implied. Delete train_extra if unused. Private team data needs an explicit consent/license record and its URL; URLs are recorded, never downloaded.",
+  "sources": {
+    "public": {
+      "title": "REPLACE_ME exact public dataset title",
+      "url": "REPLACE_ME exact dataset page URL",
+      "version": "REPLACE_ME exact release or version identifier",
+      "license": "REPLACE_ME exact CONTENTS/individual-image license and applicable permissions; separately state any database license",
+      "license_url": "REPLACE_ME exact CONTENTS/image license terms URL, not only a database or toolkit license",
+      "access_date": "REPLACE_ME YYYY-MM-DD",
+      "verification": {
+        "human_confirmed": false,
+        "verified_by": "REPLACE_ME reviewer name or team ID",
+        "notes": "REPLACE_ME reviewed exact version, CONTENTS/original-photographer permissions separately from any database or toolkit license, allowed intended use, class definitions and supplied mapping; generic plastic is skipped; no unresolved rights"
+      }
+    },
+    "train_extra": {
+      "title": "REPLACE_ME team training-extra collection title",
+      "url": "REPLACE_ME private collection or consent record HTTP(S) URL",
+      "version": "REPLACE_ME collection version",
+      "license": "REPLACE_ME team consent and permitted use terms for the images",
+      "license_url": "REPLACE_ME consent/license terms HTTP(S) URL",
+      "access_date": "REPLACE_ME YYYY-MM-DD",
+      "verification": {
+        "human_confirmed": false,
+        "verified_by": "REPLACE_ME reviewer name or team ID",
+        "notes": "REPLACE_ME image rights/consent checked, physical object labels confirmed by a human, training only; no calibration/test objects"
+      }
+    }
+  }
+}

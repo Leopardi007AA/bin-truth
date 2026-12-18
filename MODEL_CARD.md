@@ -1,21 +1,31 @@
 # Model card — Bin-Truth image classifier
 
-## Status on 2026-12-16
+## Status on 2026-12-18
 
-**No trained model is present.** `ml/artifacts/model.onnx`, `labels.json` and `calibration.json` are absent. No real images have been collected, no training/validation/calibration/test run has been completed, and no accuracy, macro-F1, ECE, threshold, coverage or error rate is claimed. The API health check reports the classifier unavailable and `/api/predict` fails closed until all verified artifacts exist.
+No trained model is present. The team confirmed zero collected photos/videos on this date. Training, export, calibration and evaluation code is implemented; actual weights and all model-performance measurements are absent. The API continues to return 503 for image prediction until genuine model, ordered labels and calibration files are installed.
+
+## Model details
+
+The training default is an ImageNet-pretrained EfficientNet-B0 from `timm`, with a taxonomy-ordered 12-class head. A MobileNetV3-large option is provided. Validation and serving both import `backend/app/preprocess.py`: EXIF orientation, RGB conversion, bilinear resize to 224×224, ImageNet mean/std and float32 NCHW tensor.
+
+Training uses seed 42, weighted sampling, AdamW and a cosine learning-rate schedule. The default schedule is 12 epochs; the first two train only the classifier head. Backbone batch-normalization statistics remain frozen during that phase. Cross-entropy has no label smoothing. The best validation macro-F1 checkpoint is exported to ONNX opset 17 and checked against PyTorch on a real validation image.
+
+The run records its actual initial checkpoint configuration, software versions, data identity, epoch history, selected weights and export parity. Model version, binary size, CPU latency, number of training images and validation scores must be filled from a real run; none is measured now.
 
 ## Intended use
 
-After a model is trained and calibrated, classify a photographed household-waste item into one of the 12 repository taxonomy classes, then pass the class and user-confirmed attributes to the municipality-specific rule engine. It is not a substitute for official local waste-service guidance and does not decide whether an item is recyclable everywhere.
+Classify one photographed household item, then pass its class and user-confirmed attributes to a municipality-specific, cited rules engine. Users can retake a photo or choose an item manually. The model is not intended for enforcement, fines, automatic waste sorting or identifying hazardous substances.
 
-## Planned method (not yet run)
+## Calibration and evaluation
 
-The guide proposes an ImageNet-pretrained image classifier, a 224×224 ImageNet-normalised input, ONNX export, temperature scaling on the held-out calibration objects, and selective prediction at confidence threshold `τ`. The exact architecture/checkpoint and software versions must be recorded by role B when a real run occurs. The ONNX-serving adapter in `backend/app/classifier.py` refuses to load if labels do not match taxonomy order, calibration values are invalid, or model artifacts are missing.
+Temperature scaling minimizes negative log-likelihood on held-out, human-checked calibration photos. The confidence threshold selects the maximum empirical coverage satisfying the declared selective-accuracy target and minimum answered count. Equal-confidence items are included together. A threshold of 1.01 means always abstain. This target is a calibration-set criterion, not a guarantee about future accuracy.
 
-## Data and evaluation
+The deployed ONNX model, labels, calibrated temperature/threshold, preprocessing and city-rule files are hashed at freeze. Final test inference requires explicit opening and records a one-shot audit. Accuracy, macro-F1, calibration, selective performance, object-clustered intervals and figures are generated only from the frozen real test predictions. See [evaluation](docs/EVAL.md).
 
-See [`docs/DATASET.md`](docs/DATASET.md) and [`docs/EVAL.md`](docs/EVAL.md). Benchmark labels are human-assigned and independently checked. All views of one physical item stay in one split. The 36-object calibration split is for `T` and `τ`; the 84-object test split is opened once after freeze. No results are published until that process is complete.
+## Data and privacy
 
-## Limitations and risks
+Training and benchmark images are separate. Benchmark labels are assigned and independently checked by people. Public source identity and both database/content permissions must be recorded before preparation. See [dataset protocol](docs/DATASET.md). Raw originals stay outside Git; preprocessing tools create EXIF/GPS-free copies without overwriting originals. The current API reads uploads for inference and does not implement image persistence; role C must recheck this after deployment changes.
 
-Public waste datasets may have domain shift from phone photos and may use labels that do not match the taxonomy. Some class distinctions, packaging rules, soil severity, black plastic and metallic film are not reliably inferable from one image. The app must ask the user or abstain; municipal rules remain separately cited and can vary by address.
+## Limitations
+
+Small household benchmarks have correlated views and limited class coverage. Public photographs may differ from phone images. Some categories and conditions are ambiguous from appearance, including composite packaging, food residue severity, black plastic and metallic film. Attributes remain user-confirmed. Image confidence is not a detector of every out-of-taxonomy object. Municipal guidance can depend on address and service mode.

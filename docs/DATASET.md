@@ -1,27 +1,39 @@
 # Dataset protocol and current status
 
-## Current status (checked 2026-12-16)
+## Status on 2026-12-18
 
-The team reports **zero real photos collected**. This repository contains no benchmark image files, no human-assigned benchmark labels, no train/validation photos, no calibration logits, and no test predictions. All image counts are therefore **0** and no accuracy, F1, calibration, coverage, or impact metric is available. Do not treat `rules/golden_cases.csv` as image data: it contains only human-authored deterministic rule-engine fixtures.
+The team confirmed that no real photographs or training videos have been collected. No public image dataset has been downloaded during this implementation. Training, calibration, test and impact counts remain zero. Software fixtures live only inside temporary test directories.
 
-## Required private data layout
+## Private storage and human labels
 
-Keep raw images and video outside Git. Use the Drive project folders already created for the team. The benchmark target is 120 distinct physical objects, photographed from three views each: 36 calibration objects (108 images) and 84 test objects (252 images), for 360 benchmark photos total. Keep every view of an object in the same split. Do not inspect the test split until the model, rules and threshold are frozen.
+Keep original photos/videos outside Git. Use distinct physical objects for training, calibration and final test. All views of an object stay in one split. Use globally unique object IDs, including the collector prefix, such as `B_train_obj01` and `D_calib_obj01`.
 
-The optional training-extra plan is separate from the benchmark: short videos or photos of real objects from team members, especially rare classes. Extract frames at a low rate and label the physical object first. Public datasets may be used only after checking their exact dataset version, license and class mapping; do not assume a Kaggle slug or use one generic “plastic” class for bottles, containers and films.
+The planned benchmark is 36 calibration objects and 84 test objects, with three photographs per object. Those targets give 108 calibration photos and 252 test photos. Copy the empty header in `benchmark/labels.template.csv` to a private `labels.csv`. Fill `photo_id,object_id,split,person,item,soiled,has_cap_or_lid,glass_color,is_black_plastic,has_metallic_layer,background,lighting,notes,checked_by`. Use `calib` or `test` for split. A second person must check the labels; `checked_by` must differ from `person`. Unknown attributes stay empty, not guessed.
 
-## Labels and quality control
+Class IDs and output order come from `rules/taxonomy.yaml`. Images must contain one relevant object. Do not include faces, addresses, number plates or identifiable private surroundings. `strip_metadata.py` creates orientation-corrected, metadata-free copies in a new directory and preserves originals.
 
-Use the shared taxonomy: `paper`, `cardboard`, `carton_composite`, `glass`, `metal_can`, `plastic_bottle`, `plastic_container`, `plastic_film_bag`, `food_waste`, `battery`, `textile_shoes`, and `other_non_recyclable`. Record attributes (`soiled`, `has_cap_or_lid`, `glass_color`, `is_black_plastic`, `has_metallic_layer`), background, lighting, and notes. One team member labels; another checks every benchmark object and its three views. Human review is required. Never use an AI-generated guess as a benchmark ground-truth label.
+## Training preparation
 
-Remove EXIF/GPS metadata before images leave the team’s private storage. Raw photos/videos and personal faces, addresses, or identifiable background details must not be committed.
+`extract_frames.py` extracts low-rate frames from human-labelled videos. Filenames use `<class>_<object-id>_<view>.jpg`. `prepare_data.py` maps explicitly permitted public class folders and/or team frames into train/validation trees, with seed 42 and a 15% validation object fraction. `split_objects.py` provides the team-frame-only interface.
 
-## Reproducible split
+Preparation records source, class, object, split and content hash. It rejects conflicting labels for identical content and refuses to overwrite an existing output directory. Training preserves taxonomy output order rather than ImageFolder's alphabetical order. Pass the preparation manifest to the training CLI. Public data without physical-object identifiers use source-scoped file identifiers; different views of the same unknown object may escape this check, which is a dataset limitation. Exact-byte and decoded-content duplicate checks reduce but do not eliminate near-duplicate leakage.
 
-`ml/src/split_objects.py` partitions named `<taxonomy-class>_<object-id>_<view>.jpg` files by physical object into ImageFolder `train/<class>/` and `val/<class>/` directories. It uses a fixed seed, prints object and image counts, and fails on empty/unparseable input. Generated split images are local/private and excluded from Git. For public datasets without object IDs, record their official source, license, exact version and any limitations in this file before training; split by source object when IDs permit.
+## Public source checks on 2026-12-18
+
+| Source | Verified information | Required decision before use |
+|---|---|---|
+| [Mostafa Mohamed, Garbage Classification (12 classes)](https://www.kaggle.com/datasets/mostafaabla/garbage-classification) | The page exposes `battery`, `biological`, three glass folders, `cardboard`, `clothes`, `metal`, `paper`, `plastic`, `shoes`, and `trash`. License is “Database: Open Database, Contents: © Original Authors”. The author says many images were web-scraped and retain their owners' rights. | A database license does not grant unrestricted image reuse. Confirm content permissions and hackathon use before downloading/training/publishing weights. The template is not a license sign-off. |
+| [TACO toolkit](https://github.com/pedropro/TACO) | Original repository provides COCO annotations, image downloads and hierarchical categories. The toolkit repository has an MIT license. | Inspect the selected release and each relevant image's license/provenance. Toolkit MIT does not establish all photograph permissions. Crops must inherit the source-photo group so one original never crosses train/validation. |
+| Team photographs | No images exist yet. | Obtain team consent, human labels and a clear release decision before publishing any image. |
+
+The suggested mapping merges glass colors into `glass`, `clothes`/`shoes` into `textile_shoes`, `biological` into `food_waste`, and `metal` into `metal_can`. Generic public `plastic` is skipped: it cannot supply separate bottle, container and film labels. Composite cartons and those plastic classes need correctly labelled examples.
 
 ## Calibration and final test
 
-Use training data only for fit/early stopping and validation for checkpoint selection. Fit temperature `T` and abstention threshold `τ` only on the 36-object calibration split. Freeze the model, `T`, `τ` and rules before evaluating the 84-object test split once. Report object-clustered confidence intervals because the three photos of one object are correlated. Log any accidental test inspection and do not tune against test results.
+Run `validate-benchmark` before inference. It checks labels, reviewer identity, object consistency, safe paths, image validity and byte-identical duplicates. Supply `--training-manifest` to `make_logits.py` to check training/benchmark object and hash isolation.
 
-The empty initial state is intentional and honest: no benchmark-derived numbers should be added until human labels and predictions exist.
+Fit temperature and threshold only on the human-checked calibration split. Freeze actual weights, label order, calibration, preprocessing and rules before opening the test. Keep the one-shot test audit and every experiment directory. No new training or threshold tuning follows a test result. Any accidental inspection or crash recovery must be logged in the experiment record.
+
+## Public outputs
+
+Raw pictures, labels with collector identifiers, logits, metadata and private manifests stay ignored by Git. Publish only reviewed model artifacts and aggregate results/figures. Record actual counts, source version, permissions, collection dates and per-class support from the generated manifests once data exist.
