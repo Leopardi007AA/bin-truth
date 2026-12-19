@@ -1,0 +1,7 @@
+{
+  "image_count": 180,
+  "object_group_count": 57,
+  "status": "preliminary only",
+  "training_ready": false,
+  "reason": "half dataset; annotations require human review; split/calibration/test not assigned"
+}
