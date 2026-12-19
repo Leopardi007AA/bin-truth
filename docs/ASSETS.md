@@ -7,6 +7,14 @@ Rules: own material first; free licences only; no watermark (checked at 100% zoo
 | File | Where used | Source (site) | Page URL | Author | License | Downloaded | Watermark check |
 |------|------------|---------------|----------|--------|---------|------------|-----------------|
 
+| docs/images/00_home.png | README, Devpost gallery, video | Own screenshot of the Bin-Truth app / own diagram | n/a | Bin-Truth team | Own work | 2026-12-19 | none |
+| docs/images/01_compare_carton.png | README, Devpost gallery, video | Own screenshot of the Bin-Truth app / own diagram | n/a | Bin-Truth team | Own work | 2026-12-19 | none |
+| docs/images/02_result_rieti_carton.png | README, Devpost gallery, video | Own screenshot of the Bin-Truth app / own diagram | n/a | Bin-Truth team | Own work | 2026-12-19 | none |
+| docs/images/03_compare_soiled_cardboard.png | README, Devpost gallery, video | Own screenshot of the Bin-Truth app / own diagram | n/a | Bin-Truth team | Own work | 2026-12-19 | none |
+| docs/images/04_need_info_question.png | README, Devpost gallery, video | Own screenshot of the Bin-Truth app / own diagram | n/a | Bin-Truth team | Own work | 2026-12-19 | none |
+| docs/images/05_mobile_result.png | README, Devpost gallery, video | Own screenshot of the Bin-Truth app / own diagram | n/a | Bin-Truth team | Own work | 2026-12-19 | none |
+| docs/images/06_architecture.png | README, Devpost gallery, video | Own screenshot of the Bin-Truth app / own diagram | n/a | Bin-Truth team | Own work | 2026-12-19 | none |
+
 ## Credits
 
 _Filled in before submission (shown in the video end card and at the bottom of the Devpost text)._

@@ -13,10 +13,10 @@ sources:
   title: AMA Roma, Plastica e metalli
   url: https://www.amaroma.it/it/dove-si-butta/6479-plastica-e-metalli
   retrieved: '2026-12-16'
-- id: ama-paper-faq
-  title: 'AMA Roma, FAQ: Cosa va nella carta e cartone'
-  url: https://www.amaroma.it/it/contatti-e-segnalazioni/faq-domande-frequenti/1611-cosa-va-nella-carta-e-cartone
-  retrieved: '2026-12-16'
+- id: ama-guida-famiglie-2021
+  title: AMA Roma, La raccolta differenziata a casa tua - guida per le famiglie (edition June 2021)
+  url: https://www.amaroma.it/public/files/raccolta-differenziata/2021/guida-famiglie-2021_Nuovi-Colori_web.pdf
+  retrieved: '2026-12-19'
 - id: ama-batteries
   title: AMA Roma, Contenitori pile e batterie esauste
   url: https://www.amaroma.it/it/servizi/contenitori-pile-e-batterie-esauste
@@ -97,21 +97,22 @@ rules:
 - item: cardboard
   when:
     soiled: true
-  bin: paper
-  instruction_en: AMA’s FAQ lists pizza boxes, including greasy ones, with paper and cardboard.
+  bin: organic
+  instruction_en: AMA's 2021 household guide puts cardboard soiled with food, such as a greasy pizza box, in the
+    brown organic bin, not in paper.
   citation:
-    doc: ama-paper-faq
-    page: 'FAQ: carta e cartone'
-    quote: cartone della pizza, sia pulito sia unto
-    quote_en: pizza box, whether clean or greasy
+    doc: ama-guida-famiglie-2021
+    page: p. 10 - Marrone, scarti alimentari e organici (Si)
+    quote: carta e cartone sporchi di cibo
+    quote_en: paper and cardboard soiled with food
 - item: carton_composite
   bin: paper
   instruction_en: Put beverage cartons in the paper-and-cardboard stream as specified by AMA.
   citation:
-    doc: ama-paper-faq
-    page: 'FAQ: carta e cartone'
-    quote: cartoni per bevande
-    quote_en: beverage cartons
+    doc: ama-guida-famiglie-2021
+    page: p. 4 - Blu, carta, cartone, cartoncino (Si)
+    quote: cartoni per bevande (es. in tetra pak)
+    quote_en: beverage cartons (e.g. in Tetra Pak)
 - item: glass
   bin: glass
   instruction_en: Place empty glass bottles and jars in the green glass container, without bags.
@@ -187,8 +188,11 @@ rules:
     quote_en: 'Grey: residual waste'
 unknown_rules: []
 limitations:
-- The detailed AMA paper and glass landing pages were not extractable during this review; the direct official overview
-  page verifies the main streams, and the FAQ is cited for pizza boxes/cartons.
+- On 2026-12-19 the live AMA web pages could not be opened by the review tool (site error). Paper, cartons, glass,
+  yellow and organic rules were checked against AMA's household guide (edition June 2021); batteries and textiles
+  could only be checked against the earlier web text, so a person must re-open those two pages.
+- The 2021 guide puts food-soiled or greasy pizza cardboard in the organic bin. An AMA FAQ page that earlier
+  drafts cited for the opposite could not be retrieved, so it is no longer cited. Confirm against the current AMA page.
 - Only packaging belongs in the yellow plastic-and-metals stream; the taxonomy assumes these package classes refer
   to packaging.
 - Check the specific address for street versus door-to-door collection.

@@ -10,7 +10,7 @@ Built for Arbiter Hacks V1 · Theme Track: *Rethinking Waste*.
 - A deterministic rules engine, API, manual lookup UI, citation validator, rule fixtures and CI test workflow have been added on the recovery branch.
 - **Photos collected: 0.** There is no trained model, labels file, calibration, prediction, benchmark score, or impact result. `/api/predict` fails closed until genuine model artifacts are added.
 - Role B's data preparation, training/ONNX export, calibration, freeze, one-shot evaluation and volunteer-bootstrap pipeline is implemented and software-tested. See [`ml/README.md`](ml/README.md) for actual run commands.
-- Rule sources have been read online, but the role A/D members must perform final line-by-line review, especially on Roma’s FAQ page, whose content extractor did not return the page text.
+- Rule sources were re-read on 2026-12-19 (see `docs/SOURCES.md` for what was and was not verified). A team member must still do the final line-by-line check, especially AMA's battery and textile pages.
 - Devpost has not been edited or submitted, as directed by the team.
 
 ## Why this project

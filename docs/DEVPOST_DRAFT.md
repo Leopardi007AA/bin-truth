@@ -1,3 +1,5 @@
+> Status 2026-12-19: placeholders below must be replaced only with verified facts. Rules-first submission: no recognition or impact claims.
+
 # Devpost text draft (English only)
 
 Rules: every `[X]` is replaced only with a number from `docs/EVAL.md` or the volunteer study. If a statistic has no verified source in `docs/SOURCES.md`, delete the sentence. Remove this header before pasting.
@@ -26,7 +28,7 @@ Photo -> the right bin for your city, with the line from the official guide. It 
 Fine-tuned image classifier (12 classes) -> temperature scaling -> abstention threshold -> YAML rules engine with citations -> web app. Our own benchmark, split by object; the test set was used once. Stack: Python, PyTorch, ONNX, FastAPI, React, TypeScript, Tailwind, GitHub Actions. [Architecture diagram]
 
 ## Results
-[3-4 numbers with intervals from docs/EVAL.md: accuracy, confident-but-wrong rate, ECE before/after, volunteer study, hours to add a city. One chart: risk-coverage curve.]
+No accuracy, calibration or volunteer-study numbers: there is no trained model and no human-labelled benchmark yet (see docs/EVAL.md). What can be stated: 40 cited rules in 3 cities, 72 golden test cases, a validator and CI that pass. Example of the three outcomes for a food-soiled cardboard box: Cambridge black residual, Rome organic (AMA 2021 guide), Rieti unknown rule.
 
 ## Challenges
 Public photos differ from real phone photos (domain shift). Official documents can be ambiguous. Abstention versus user frustration. [How we solved each.]

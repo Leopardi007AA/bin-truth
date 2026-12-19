@@ -2,7 +2,7 @@
 
 ## First unblockers
 
-1. Role A/D manually checks each municipal rule against the official source and confirms scope/applicability, particularly the Roma FAQ, Rieti address/service boundaries, Cambridge black-plastic and film wording, and battery exceptions.
+1. Role A/D manually checks each municipal rule against the official source and confirms scope/applicability, particularly AMA's battery and textile pages (not machine-verifiable), Rieti address/service boundaries, Cambridge black-plastic and film wording, and battery exceptions.
 2. Team members collect real objects and photos; label each object by a person and check labels independently. Current photo count is zero.
 3. Role B confirms dataset source/license and creates their own Colab/Kaggle accounts; runs train/validation, exports ONNX/labels and calibrates only on the calibration split. The pipeline files are prepared; no training has run.
 4. Role C/team reviews the local API/UI, chooses its own deployment account/host, runs the app, then wires deployment after real model artifacts are supplied. No hosting account is created here.

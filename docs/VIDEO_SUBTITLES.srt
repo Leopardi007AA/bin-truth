@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:07,000
+This is a drinks carton. In one city it goes in the paper bin.
+
+2
+00:00:07,000 --> 00:00:15,000
+In another it goes in mixed recycling. Most apps just say "recyclable".
+
+3
+00:00:15,000 --> 00:00:25,000
+Bin-Truth answers with the rule of your city, and shows where the rule comes from.
+
+4
+00:00:25,000 --> 00:00:35,000
+If it has no reliable rule, it says so instead of guessing.
+
+5
+00:00:35,000 --> 00:00:45,000
+Pick Rieti and the carton: the blue paper bin,
+
+6
+00:00:45,000 --> 00:00:55,000
+with the exact line from the ASM leaflet and a link to it.
+
+7
+00:00:55,000 --> 00:01:08,000
+A greasy pizza box: Cambridge says black residual bin. Rome says organic.
+
+8
+00:01:08,000 --> 00:01:20,000
+Rieti: unknown rule. The leaflet never mentions pizza boxes, so we do not invent an answer.
+
+9
+00:01:20,000 --> 00:01:40,000
+When the answer depends on something we do not know, it asks one question, only if it would change the bin.
+
+10
+00:01:40,000 --> 00:01:55,000
+One YAML file per city. Every rule has a page and a quote. The photo classifier is not trained yet, so it is off.
+
+11
+00:01:55,000 --> 00:02:05,000
+Bin-Truth. The right bin, for your city, with the source.
