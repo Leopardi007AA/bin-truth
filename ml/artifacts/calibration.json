@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "calibrated": true,
+  "source": "held-out human-labelled calibration split",
+  "temperature": 2.550032713527847,
+  "tau": 1.01,
+  "target_selective_acc": 0.95,
+  "min_answered": 30,
+  "threshold_definition": "Lowest observed confidence attaining the empirical target with complete confidence ties.",
+  "threshold_target_met": false,
+  "threshold_warning": "No qualifying calibration threshold: always abstain. Do not lower the target using test results.",
+  "temperature_bounds": [
+    0.05,
+    10.0
+  ],
+  "objective": "Held-out calibration NLL minimization over positive bounded temperature.",
+  "n_calibration_photos": 26,
+  "nll_before": 2.4188825863411014,
+  "nll_after": 1.912457999931005,
+  "ece_before": 0.34331883875024216,
+  "ece_after": 0.18305390738484423,
+  "calibration_selective_stats": {
+    "coverage": 0.0,
+    "selective_accuracy": null,
+    "confident_wrong_rate": 0.0,
+    "answered": 0,
+    "confident_wrong": 0,
+    "total": 26
+  },
+  "model_version": "pilot_v1",
+  "model_sha256": "14fd637c29bcd3e59382ae7917fd11681c478a3db0a678c57624199bd4b2d9ca",
+  "labels_sha256": "67664da88e842b67786ffa7d692b7878b717dc8bf39b72898159cb2696e059c0",
+  "taxonomy_sha256": "cee3a6d815085ec40bd6d376b5075166162070988112d23a83961e7858b82d23",
+  "calibrated_at": "2026-12-20T09:58:16.432870+00:00",
+  "n_calibration_objects": 9,
+  "provenance": {
+    "schema_version": 1,
+    "split": "calib",
+    "n_photos": 26,
+    "n_objects": 9,
+    "model_sha256": "14fd637c29bcd3e59382ae7917fd11681c478a3db0a678c57624199bd4b2d9ca",
+    "created_at": "2026-12-20T09:58:15.374438+00:00",
+    "labels_sha256": "67664da88e842b67786ffa7d692b7878b717dc8bf39b72898159cb2696e059c0",
+    "benchmark_sha256": "e4bfb8ee799f10461c07e77e4b225ef9cb485b4a266358cd19b8be8e48ceb15f",
+    "freeze_sha256": null,
+    "arrays": {
+      "calib_logits.npy": "43f768cf148dd133a1e8fc76a66f3f923b540f71ad5837e77e0eee157afbf861",
+      "calib_y.npy": "72bb16cc9e00302903d43af5949ea248a56eb130b28a93629c22cfc6c0c4063a",
+      "calib_groups.npy": "f17f5b87d4a67fb88970211d12d1ccf571fa3205957426d86ea303863bc4fd23",
+      "calib_meta.csv": "aed5934f7716638c1fabe5a4e30d26731be4a57814021625df76beafa9ae1294"
+    },
+    "training_manifest_sha256": "5b071a8c945ce0ade6535b4f4cb33717ce4678647cbbeae8687fa02e2e179a66"
+  },
+  "input_sha256": {
+    "calib_logits.npy": "43f768cf148dd133a1e8fc76a66f3f923b540f71ad5837e77e0eee157afbf861",
+    "calib_y.npy": "72bb16cc9e00302903d43af5949ea248a56eb130b28a93629c22cfc6c0c4063a",
+    "calib_groups.npy": "f17f5b87d4a67fb88970211d12d1ccf571fa3205957426d86ea303863bc4fd23",
+    "calib_meta.csv": "aed5934f7716638c1fabe5a4e30d26731be4a57814021625df76beafa9ae1294"
+  }
+}

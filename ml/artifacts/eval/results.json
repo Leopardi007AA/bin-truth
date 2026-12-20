@@ -1,0 +1,883 @@
+{
+  "schema_version": 1,
+  "n_photos": 25,
+  "n_objects": 9,
+  "labels": [
+    "paper",
+    "cardboard",
+    "carton_composite",
+    "glass",
+    "metal_can",
+    "plastic_bottle",
+    "plastic_container",
+    "plastic_film_bag",
+    "food_waste",
+    "battery",
+    "textile_shoes",
+    "other_non_recyclable"
+  ],
+  "top1_acc": 0.24,
+  "top1_ci95": [
+    0.058823529411764705,
+    0.36671052631578943
+  ],
+  "macro_f1": 0.13333333333333333,
+  "macro_f1_definition": "Unweighted mean over every frozen taxonomy class; zero division gives zero.",
+  "per_class": [
+    {
+      "label": "paper",
+      "support": 1,
+      "f1": 0.0
+    },
+    {
+      "label": "cardboard",
+      "support": 7,
+      "f1": 0.6
+    },
+    {
+      "label": "carton_composite",
+      "support": 2,
+      "f1": 0.0
+    },
+    {
+      "label": "glass",
+      "support": 3,
+      "f1": 0.0
+    },
+    {
+      "label": "metal_can",
+      "support": 1,
+      "f1": 0.0
+    },
+    {
+      "label": "plastic_bottle",
+      "support": 0,
+      "f1": 0.0
+    },
+    {
+      "label": "plastic_container",
+      "support": 5,
+      "f1": 0.16666666666666666
+    },
+    {
+      "label": "plastic_film_bag",
+      "support": 2,
+      "f1": 0.0
+    },
+    {
+      "label": "food_waste",
+      "support": 1,
+      "f1": 0.5
+    },
+    {
+      "label": "battery",
+      "support": 0,
+      "f1": 0.0
+    },
+    {
+      "label": "textile_shoes",
+      "support": 0,
+      "f1": 0.0
+    },
+    {
+      "label": "other_non_recyclable",
+      "support": 3,
+      "f1": 0.3333333333333333
+    }
+  ],
+  "nll_before": 2.634598594525571,
+  "nll_after": 2.0993928836253684,
+  "ece_before": 0.36966090376458743,
+  "ece_after": 0.1833961249683048,
+  "temperature": 2.550032713527847,
+  "tau": 1.01,
+  "coverage": 0.0,
+  "selective_accuracy": null,
+  "confident_wrong_rate": 0.0,
+  "answered": 0,
+  "confident_wrong": 0,
+  "total": 25,
+  "coverage_ci95": [
+    0.0,
+    0.0
+  ],
+  "selective_accuracy_ci95": [
+    null,
+    null
+  ],
+  "confident_wrong_rate_ci95": [
+    0.0,
+    0.0
+  ],
+  "ci_method": {
+    "method": "Whole-object percentile bootstrap (photo-weighted estimands)",
+    "n_boot": 1000,
+    "seed": 42,
+    "level": 0.95,
+    "selective": "Ratio of correct answers to all answers; resample all original objects.",
+    "undefined": "Null for fewer than two objects, no answers, or less than 95% defined ratio replicates."
+  },
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      2,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "confusion_matrix_row_normalized": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.42857142857142855,
+      0.2857142857142857,
+      0.0,
+      0.0,
+      0.14285714285714285,
+      0.14285714285714285,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.3333333333333333,
+      0.0,
+      0.0,
+      0.0,
+      0.3333333333333333,
+      0.0,
+      0.0,
+      0.3333333333333333,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      0.0,
+      0.4,
+      0.2,
+      0.2,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.3333333333333333,
+      0.0,
+      0.0,
+      0.3333333333333333,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.3333333333333333
+    ]
+  ],
+  "reliability_before": [
+    {
+      "lower": 0.0,
+      "upper": 0.1,
+      "count": 0,
+      "accuracy": null,
+      "mean_confidence": null
+    },
+    {
+      "lower": 0.1,
+      "upper": 0.2,
+      "count": 0,
+      "accuracy": null,
+      "mean_confidence": null
+    },
+    {
+      "lower": 0.2,
+      "upper": 0.3,
+      "count": 3,
+      "accuracy": 0.3333333333333333,
+      "mean_confidence": 0.2690673687044896
+    },
+    {
+      "lower": 0.3,
+      "upper": 0.4,
+      "count": 2,
+      "accuracy": 0.0,
+      "mean_confidence": 0.31488413164351636
+    },
+    {
+      "lower": 0.4,
+      "upper": 0.5,
+      "count": 7,
+      "accuracy": 0.0,
+      "mean_confidence": 0.44301355783411317
+    },
+    {
+      "lower": 0.5,
+      "upper": 0.6,
+      "count": 2,
+      "accuracy": 0.0,
+      "mean_confidence": 0.5387905811623082
+    },
+    {
+      "lower": 0.6,
+      "upper": 0.7,
+      "count": 4,
+      "accuracy": 0.5,
+      "mean_confidence": 0.6435780427420684
+    },
+    {
+      "lower": 0.7,
+      "upper": 0.8,
+      "count": 2,
+      "accuracy": 0.0,
+      "mean_confidence": 0.7392990140118434
+    },
+    {
+      "lower": 0.8,
+      "upper": 0.9,
+      "count": 2,
+      "accuracy": 1.0,
+      "mean_confidence": 0.8384596309477157
+    },
+    {
+      "lower": 0.9,
+      "upper": 1.0,
+      "count": 3,
+      "accuracy": 0.3333333333333333,
+      "mean_confidence": 0.9547631442270612
+    }
+  ],
+  "reliability_after": [
+    {
+      "lower": 0.0,
+      "upper": 0.1,
+      "count": 0,
+      "accuracy": null,
+      "mean_confidence": null
+    },
+    {
+      "lower": 0.1,
+      "upper": 0.2,
+      "count": 7,
+      "accuracy": 0.14285714285714285,
+      "mean_confidence": 0.17483153546642166
+    },
+    {
+      "lower": 0.2,
+      "upper": 0.3,
+      "count": 11,
+      "accuracy": 0.09090909090909091,
+      "mean_confidence": 0.25695305664606943
+    },
+    {
+      "lower": 0.3,
+      "upper": 0.4,
+      "count": 4,
+      "accuracy": 0.75,
+      "mean_confidence": 0.36365278222150627
+    },
+    {
+      "lower": 0.4,
+      "upper": 0.5,
+      "count": 2,
+      "accuracy": 0.0,
+      "mean_confidence": 0.46041174726519873
+    },
+    {
+      "lower": 0.5,
+      "upper": 0.6,
+      "count": 0,
+      "accuracy": null,
+      "mean_confidence": null
+    },
+    {
+      "lower": 0.6,
+      "upper": 0.7,
+      "count": 0,
+      "accuracy": null,
+      "mean_confidence": null
+    },
+    {
+      "lower": 0.7,
+      "upper": 0.8,
+      "count": 0,
+      "accuracy": null,
+      "mean_confidence": null
+    },
+    {
+      "lower": 0.8,
+      "upper": 0.9,
+      "count": 0,
+      "accuracy": null,
+      "mean_confidence": null
+    },
+    {
+      "lower": 0.9,
+      "upper": 1.0,
+      "count": 1,
+      "accuracy": 1.0,
+      "mean_confidence": 0.9316136128084682
+    }
+  ],
+  "macro_f1_ci95": [
+    0.018494152046783625,
+    0.17500000000000002
+  ],
+  "ece_before_ci95": [
+    0.2886217083673313,
+    0.49940467424350043
+  ],
+  "ece_after_ci95": [
+    0.13856785504678876,
+    0.27899603799789374
+  ],
+  "nll_before_ci95": [
+    1.6527974422822689,
+    4.38777731187607
+  ],
+  "nll_after_ci95": [
+    1.6840422057967128,
+    2.755344474619081
+  ],
+  "risk_coverage": {
+    "coverage": [
+      0.04,
+      0.08,
+      0.12,
+      0.16,
+      0.2,
+      0.24,
+      0.28,
+      0.32,
+      0.36,
+      0.4,
+      0.44,
+      0.48,
+      0.52,
+      0.56,
+      0.6,
+      0.64,
+      0.68,
+      0.72,
+      0.76,
+      0.8,
+      0.84,
+      0.88,
+      0.92,
+      0.96,
+      1.0
+    ],
+    "risk": [
+      0.0,
+      0.5,
+      0.6666666666666667,
+      0.5,
+      0.4,
+      0.33333333333333337,
+      0.4285714285714286,
+      0.375,
+      0.4444444444444444,
+      0.5,
+      0.5454545454545454,
+      0.5833333333333333,
+      0.6153846153846154,
+      0.6428571428571428,
+      0.6666666666666667,
+      0.6875,
+      0.7058823529411764,
+      0.7222222222222222,
+      0.736842105263158,
+      0.75,
+      0.7619047619047619,
+      0.7272727272727273,
+      0.7391304347826086,
+      0.75,
+      0.76
+    ],
+    "definition": "Only complete confidence-tie blocks are attainable."
+  },
+  "end_to_end": {
+    "cambridge": {
+      "status": "unavailable",
+      "reason": "No independently checked gt_bin_cambridge labels.",
+      "n_human_bin_labels": 0,
+      "n_missing_or_unscorable_bin_labels": 25,
+      "attribute_assumption": "Human ground-truth attributes; user answer errors are not measured.",
+      "right_bin_all": null,
+      "right_bin_all_ci95": [
+        null,
+        null
+      ],
+      "right_bin_all_definition": "Forced material predictions on all independently bin-labelled trials; unresolved rules fail. This ignores vision abstention.",
+      "deployed_right_bin_all": null,
+      "deployed_right_bin_all_ci95": [
+        null,
+        null
+      ],
+      "deployed_definition": "Correct confident resolved bin answers divided by all independently bin-labelled trials; all abstentions fail.",
+      "right_bin_answered": null,
+      "right_bin_answered_ci95": [
+        null,
+        null
+      ],
+      "bin_coverage": null,
+      "bin_coverage_ci95": [
+        null,
+        null
+      ],
+      "confident_wrong_bin_rate": null,
+      "confident_wrong_bin_rate_ci95": [
+        null,
+        null
+      ],
+      "n_bin_answers": 0,
+      "n_human_stream_labels": 0,
+      "baseline_right_bin": null,
+      "baseline_right_bin_ci95": [
+        null,
+        null
+      ],
+      "baseline_coverage": null,
+      "baseline_definition": "Unique most-common predicted stream in OTHER cities; tied votes abstain.",
+      "local_right_stream_all": null,
+      "local_minus_baseline_stream_delta": null,
+      "local_minus_baseline_stream_delta_ci95": [
+        null,
+        null
+      ]
+    },
+    "rieti": {
+      "status": "unavailable",
+      "reason": "No independently checked gt_bin_rieti labels.",
+      "n_human_bin_labels": 0,
+      "n_missing_or_unscorable_bin_labels": 25,
+      "attribute_assumption": "Human ground-truth attributes; user answer errors are not measured.",
+      "right_bin_all": null,
+      "right_bin_all_ci95": [
+        null,
+        null
+      ],
+      "right_bin_all_definition": "Forced material predictions on all independently bin-labelled trials; unresolved rules fail. This ignores vision abstention.",
+      "deployed_right_bin_all": null,
+      "deployed_right_bin_all_ci95": [
+        null,
+        null
+      ],
+      "deployed_definition": "Correct confident resolved bin answers divided by all independently bin-labelled trials; all abstentions fail.",
+      "right_bin_answered": null,
+      "right_bin_answered_ci95": [
+        null,
+        null
+      ],
+      "bin_coverage": null,
+      "bin_coverage_ci95": [
+        null,
+        null
+      ],
+      "confident_wrong_bin_rate": null,
+      "confident_wrong_bin_rate_ci95": [
+        null,
+        null
+      ],
+      "n_bin_answers": 0,
+      "n_human_stream_labels": 0,
+      "baseline_right_bin": null,
+      "baseline_right_bin_ci95": [
+        null,
+        null
+      ],
+      "baseline_coverage": null,
+      "baseline_definition": "Unique most-common predicted stream in OTHER cities; tied votes abstain.",
+      "local_right_stream_all": null,
+      "local_minus_baseline_stream_delta": null,
+      "local_minus_baseline_stream_delta_ci95": [
+        null,
+        null
+      ]
+    },
+    "rome": {
+      "status": "unavailable",
+      "reason": "No independently checked gt_bin_rome labels.",
+      "n_human_bin_labels": 0,
+      "n_missing_or_unscorable_bin_labels": 25,
+      "attribute_assumption": "Human ground-truth attributes; user answer errors are not measured.",
+      "right_bin_all": null,
+      "right_bin_all_ci95": [
+        null,
+        null
+      ],
+      "right_bin_all_definition": "Forced material predictions on all independently bin-labelled trials; unresolved rules fail. This ignores vision abstention.",
+      "deployed_right_bin_all": null,
+      "deployed_right_bin_all_ci95": [
+        null,
+        null
+      ],
+      "deployed_definition": "Correct confident resolved bin answers divided by all independently bin-labelled trials; all abstentions fail.",
+      "right_bin_answered": null,
+      "right_bin_answered_ci95": [
+        null,
+        null
+      ],
+      "bin_coverage": null,
+      "bin_coverage_ci95": [
+        null,
+        null
+      ],
+      "confident_wrong_bin_rate": null,
+      "confident_wrong_bin_rate_ci95": [
+        null,
+        null
+      ],
+      "n_bin_answers": 0,
+      "n_human_stream_labels": 0,
+      "baseline_right_bin": null,
+      "baseline_right_bin_ci95": [
+        null,
+        null
+      ],
+      "baseline_coverage": null,
+      "baseline_definition": "Unique most-common predicted stream in OTHER cities; tied votes abstain.",
+      "local_right_stream_all": null,
+      "local_minus_baseline_stream_delta": null,
+      "local_minus_baseline_stream_delta_ci95": [
+        null,
+        null
+      ]
+    }
+  },
+  "calibration_protocol": {
+    "target_selective_acc": 0.95,
+    "min_answered": 30,
+    "model_version": "pilot_v1",
+    "source": "held-out human-labelled calibration split"
+  },
+  "protocol": {
+    "split": "test",
+    "one_shot": true,
+    "run_id": "336cb4f3c97b4a1ab4d49f9271476824",
+    "freeze": {
+      "schema_version": 1,
+      "frozen_at": "2026-12-20T09:58:23.204519+00:00",
+      "model_version": "pilot_v1",
+      "files": {
+        "model.onnx": "14fd637c29bcd3e59382ae7917fd11681c478a3db0a678c57624199bd4b2d9ca",
+        "labels.json": "67664da88e842b67786ffa7d692b7878b717dc8bf39b72898159cb2696e059c0",
+        "calibration.json": "4efb6dcb27686beeb550a464561a658f213b648ad9053a8ecd716d2e70a5d7e7"
+      },
+      "rules": {
+        "taxonomy.yaml": "cee3a6d815085ec40bd6d376b5075166162070988112d23a83961e7858b82d23",
+        "municipalities/cambridge.yaml": "1085c879e566e8ed5a368e902e4724ffeb186f5289897e9b11d2a15b4b036a01",
+        "municipalities/rieti.yaml": "6b2f298f8e80339da8a374ffc4ba7c70cbb0da45e8e03195be1c7e97deb9ac98",
+        "municipalities/rome.yaml": "0d903775bf96d822f1d160a5fe537e02f17b654c98f815036d656295a354c1e1"
+      },
+      "preprocess_sha256": "8e3366ba81980e19cc0515e8823ffd0352ffbf771fce581462ce708407aaeb1e"
+    },
+    "provenance": {
+      "schema_version": 1,
+      "split": "test",
+      "n_photos": 25,
+      "n_objects": 9,
+      "model_sha256": "14fd637c29bcd3e59382ae7917fd11681c478a3db0a678c57624199bd4b2d9ca",
+      "created_at": "2026-12-20T09:58:24.689658+00:00",
+      "labels_sha256": "67664da88e842b67786ffa7d692b7878b717dc8bf39b72898159cb2696e059c0",
+      "benchmark_sha256": "e4bfb8ee799f10461c07e77e4b225ef9cb485b4a266358cd19b8be8e48ceb15f",
+      "freeze_sha256": "675286d150d42b132f76c8950704547668cd276a1ec09b528c0f52fb45a22238",
+      "arrays": {
+        "test_logits.npy": "85b1177d483d5ca6974e1247897d9f2695f464e3e70da569e0c75b04362ca7d6",
+        "test_y.npy": "be5da14d6b09497fad3e7c2c042966ca000678b0a829cc8bc68741f5a08d0ba1",
+        "test_groups.npy": "b3b4ee4c38e960fcd600d74d348ac9653986bdc525ada5c891b867ea97ccd49c",
+        "test_meta.csv": "3eee37d2dfc29065021cad13c86c58d884659e5d23c6ad443816fe95e7d2fb8e"
+      },
+      "training_manifest_sha256": "5b071a8c945ce0ade6535b4f4cb33717ce4678647cbbeae8687fa02e2e179a66"
+    },
+    "input_sha256": {
+      "test_logits.npy": "85b1177d483d5ca6974e1247897d9f2695f464e3e70da569e0c75b04362ca7d6",
+      "test_y.npy": "be5da14d6b09497fad3e7c2c042966ca000678b0a829cc8bc68741f5a08d0ba1",
+      "test_groups.npy": "b3b4ee4c38e960fcd600d74d348ac9653986bdc525ada5c891b867ea97ccd49c",
+      "test_meta.csv": "3eee37d2dfc29065021cad13c86c58d884659e5d23c6ad443816fe95e7d2fb8e"
+    },
+    "calibration_sha256": "4efb6dcb27686beeb550a464561a658f213b648ad9053a8ecd716d2e70a5d7e7"
+  }
+}

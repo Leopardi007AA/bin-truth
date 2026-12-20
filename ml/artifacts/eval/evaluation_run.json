@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "run_id": "336cb4f3c97b4a1ab4d49f9271476824",
+  "status": "completed",
+  "started_at": "2026-12-20T09:58:25.548219+00:00",
+  "freeze": {
+    "schema_version": 1,
+    "frozen_at": "2026-12-20T09:58:23.204519+00:00",
+    "model_version": "pilot_v1",
+    "files": {
+      "model.onnx": "14fd637c29bcd3e59382ae7917fd11681c478a3db0a678c57624199bd4b2d9ca",
+      "labels.json": "67664da88e842b67786ffa7d692b7878b717dc8bf39b72898159cb2696e059c0",
+      "calibration.json": "4efb6dcb27686beeb550a464561a658f213b648ad9053a8ecd716d2e70a5d7e7"
+    },
+    "rules": {
+      "taxonomy.yaml": "cee3a6d815085ec40bd6d376b5075166162070988112d23a83961e7858b82d23",
+      "municipalities/cambridge.yaml": "1085c879e566e8ed5a368e902e4724ffeb186f5289897e9b11d2a15b4b036a01",
+      "municipalities/rieti.yaml": "6b2f298f8e80339da8a374ffc4ba7c70cbb0da45e8e03195be1c7e97deb9ac98",
+      "municipalities/rome.yaml": "0d903775bf96d822f1d160a5fe537e02f17b654c98f815036d656295a354c1e1"
+    },
+    "preprocess_sha256": "8e3366ba81980e19cc0515e8823ffd0352ffbf771fce581462ce708407aaeb1e"
+  },
+  "protocol": "Final test inspected once after freeze.",
+  "completed_at": "2026-12-20T09:58:30.536999+00:00",
+  "results_sha256": "ba79980c75af35c6282ec20779ec69a85dd4ba5bb9b3c8f0d53437ebd40adb1a"
+}
