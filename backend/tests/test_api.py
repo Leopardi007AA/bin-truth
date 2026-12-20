@@ -10,12 +10,12 @@ def test_root_serves_manual_prototype():
     assert "Bin-Truth" in response.text
 
 
-def test_health_reports_rules_available_but_classifier_absent():
+def test_health_reports_rules_and_pilot_classifier_available():
     response = client.get("/api/health")
     assert response.status_code == 200
     data = response.json()
     assert set(data["rules_loaded"]) == {"rieti", "rome", "cambridge"}
-    assert data["classifier_available"] is False
+    assert data["classifier_available"] is True
 
 
 def test_municipalities_endpoint_lists_three_cities():
@@ -45,7 +45,6 @@ def test_city_comparison_returns_all_three_cities():
     assert {row["municipality"] for row in response.json()} == {"rieti", "rome", "cambridge"}
 
 
-def test_predict_fails_closed_while_artifacts_are_missing():
+def test_predict_rejects_invalid_image_after_pilot_artifacts_are_installed():
     response = client.post("/api/predict", files={"file": ("unused.png", b"not an image", "image/png")})
-    assert response.status_code == 503
-    assert "artifacts" in response.json()["detail"].lower()
+    assert response.status_code == 422
