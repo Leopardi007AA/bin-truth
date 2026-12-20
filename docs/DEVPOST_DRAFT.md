@@ -1,56 +1,71 @@
-# Devpost text draft (English only)
+> Working draft only — not submitted. Before pasting into Devpost, confirm the event is still open, complete the source and asset review, and add the public video and project URLs. Do not add performance or impact claims without documented results.
 
-Rules: every `[X]` is replaced only with a number from `docs/EVAL.md` or the volunteer study. If a statistic has no verified source in `docs/SOURCES.md`, delete the sentence. Remove this header before pasting.
+# Devpost text draft (English)
 
 **Title:** Bin-Truth
-**Elevator pitch (max ~60 chars):** Snap a photo. Get the right bin for YOUR city's rules.
 
----
+**Elevator pitch:** City-specific bin guidance, with sources.
 
-**THEME: Rethinking Waste.**
-Target problem: recycling streams are contaminated when items go into the wrong bin, and the "right" bin depends on each municipality's own rules (beverage cartons, greasy cardboard, glass with caps). Generic apps recognise the material but ignore local rules. Bin-Truth targets this specific failure: wrong-bin disposal caused by local-rule confusion.
+## Theme: Rethinking Waste
 
-HOW WE MEASURE IT:
-1. Offline: on our own held-out benchmark ([N] photos of [M] real objects, never used in training) we report the end-to-end right-bin rate against a location-agnostic baseline, with 95% confidence intervals, plus the rate of confident-but-wrong answers at our abstention threshold.
-2. Pilot: [n] adult volunteers sorted [k] real items with and without the app. The wrong-bin rate went from [a]% to [b]% (small pilot, not conclusive).
-3. Next, in the field: with a waste operator, compare contamination or rejection rates in pilot streets before and after launch.
-4. Feasibility: adding city C took [Z] hours.
+Disposal instructions depend on local collection systems and sometimes on an item's condition. Bin-Truth explores how to make municipal guidance easier to use by connecting a manually selected item and city to a cited local rule. The prototype is rules-first; it does not currently recognise items from photographs.
+
+## Problem and how we will measure it
+
+The project targets confusion about which local collection stream accepts an item. We have not yet measured whether Bin-Truth reduces sorting errors. The planned evaluation is to compare people making disposal decisions with and without the prototype on a human-labelled set of real items, using independently checked labels and a pre-defined scoring protocol. We will report the sample size, baseline, correct-bin rate and uncertainty only after the study is run and its records are reviewed. A future field study with a waste operator would be needed to measure actual contamination or rejected loads. No outcome or impact is claimed at this stage.
 
 ## Inspiration
-[Personal scene: one item that made us doubt in front of the bins. Then the fact: rules change from city to city. Add an official source only if verified.]
+
+The same kind of item can receive different disposal instructions in different municipalities. Bin-Truth focuses on that local decision: show the applicable source, ask for a missing detail only when it changes the answer, and abstain when the available rule does not support a reliable answer.
 
 ## What it does
-Photo -> the right bin for your city, with the line from the official guide. It asks a question only when the answer changes the bin. When it is not sure, it says so. The Compare screen shows one item in three cities.
+
+The current local prototype lets a user select a city and item manually. It returns an evidenced disposal stream, a follow-up question where a relevant attribute is missing, or `unknown_rule` when the available sources do not support a defensible answer. A comparison view illustrates how guidance differs across Rieti, Rome and Cambridge. The image classifier is unavailable; this is not a photo-recognition demo.
 
 ## How we built it
-Fine-tuned image classifier (12 classes) -> temperature scaling -> abstention threshold -> YAML rules engine with citations -> web app. Our own benchmark, split by object; the test set was used once. Stack: Python, PyTorch, ONNX, FastAPI, React, TypeScript, Tailwind, GitHub Actions. [Architecture diagram]
+
+The project uses municipality-specific YAML rule registries with citations, a deterministic Python rules engine, a FastAPI backend, and a no-build HTML/CSS/JavaScript interface. The repository also contains data-preparation and model-serving code, but no image model has been trained or enabled. The rules validator and CI tests check software and policy fixtures; they are not a photographic benchmark.
 
 ## Results
-[3-4 numbers with intervals from docs/EVAL.md: accuracy, confident-but-wrong rate, ECE before/after, volunteer study, hours to add a city. One chart: risk-coverage curve.]
+
+There are no image-classification, calibration, user-study or environmental-impact results. On the current PR branch, the rules package has 40 cited rules across three municipalities and 72 deterministic golden cases. These cases test rule logic, not model accuracy or real-world recycling behaviour.
+
+A preliminary pack of 180 images in 57 object groups exists in the repository. Its provenance, reuse permissions and annotations still need team review. It is not a verified benchmark or a basis for training or performance claims.
 
 ## Challenges
-Public photos differ from real phone photos (domain shift). Official documents can be ambiguous. Abstention versus user frustration. [How we solved each.]
 
-## Accomplishments that we're proud of
-Open benchmark, automated tests, a citation for every rule, app online. [Only verifiable items.]
+Municipal sources differ in scope and detail, and a citation does not automatically justify applying a rule to every address or item. We address this in the prototype by keeping city rules separate, attaching source evidence, and returning `unknown_rule` rather than guessing. The source interpretations still require final human review.
+
+## What we are proud of
+
+The project separates local policy from visual recognition, exposes source evidence in the interface, and includes explicit “need information” and “unknown” outcomes. The implementation is tested, but no user or environmental outcome has yet been established.
 
 ## What we learned
-One technical lesson (calibration) and one product lesson (ask less, but better).
+
+A reliable disposal answer needs more than an item category: locality, item condition and the limits of the source matter. Clear abstention is preferable to presenting an unsupported answer as certain.
 
 ## Limitations
-3 cities, 12 classes, one item per photo, small benchmark, rules change over time, small pilot study.
+
+The interface is a local prototype, not a verified public deployment. It uses manual item selection; no trained image classifier, rights-cleared benchmark, human-checked image labels, calibration, volunteer study or impact measurement is available. Rules cover only the cited sources and may have address or service-area limits. Final source and asset review is pending.
 
 ## What's next
-Pilot with a waste operator; cities uploading their own rules; on-device inference for privacy; rule updates with human review.
+
+Complete a human review of municipal sources; resolve the preliminary image package's provenance and permissions; collect and independently label suitable data; run the pre-registered calibration/test and volunteer protocol; then record a public demo and evaluate before making performance claims.
 
 ## How we used AI
-[3-4 lines. Assistants for code and rule drafts. Labels, numbers and study data are human only. Everything verified. See docs/AI_USAGE.md.]
+
+AI assistants helped inspect project materials and draft implementation code, tests and an initial structure for municipality rules. No classifier was trained and no benchmark labels or metrics were generated in this recovery. Municipal interpretations, image permissions and any future labels require human review. See [`docs/AI_USAGE.md`](AI_USAGE.md).
 
 ## Built with
-python, pytorch, onnx, fastapi, react, typescript, tailwindcss, github-actions, deployxa
+
+Python, FastAPI, YAML, HTML, CSS, JavaScript, pytest, GitHub Actions.
 
 ## Try it out
-[App URL] · [GitHub repo] · [Video]
+
+- **Source code:** https://github.com/Leopardi007AA/bin-truth
+- **Hosted app:** none verified; run locally using the repository README.
+- **Public demo video:** pending recording and upload.
 
 ## Credits
-[Authors and sources of every asset, from docs/ASSETS.md. Translations of municipal quotations by the team.]
+
+Add the final team-member names and credits for every image, font, audio track and clip used in the submitted page/video after completing `docs/ASSETS.md`. Do not publish assets whose source or permission is unclear.

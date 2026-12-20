@@ -12,7 +12,7 @@ rieti,battery,,,,,,ok,battery_recycling,
 rieti,textile_shoes,,,,,,unknown_rule,,unsupported in cited scope
 rieti,other_non_recyclable,,,,,,ok,residual,
 rome,paper,,,,,,ok,paper,
-rome,cardboard,,,,,,ok,paper,
+rome,cardboard,,,,,,need_info,,requires additional condition(s)
 rome,carton_composite,,,,,,ok,paper,
 rome,glass,,,,,,ok,glass,
 rome,metal_can,,,,,,ok,multi,
@@ -37,8 +37,8 @@ cambridge,textile_shoes,,,,,,ok,textile_point,
 cambridge,other_non_recyclable,,,,,,ok,black,
 rieti,cardboard,False,,,,,ok,paper,clean cardboard supported; soiled pizza-box destination unresolved
 rieti,cardboard,True,,,,,unknown_rule,,clean cardboard supported; soiled pizza-box destination unresolved
-rome,cardboard,False,,,,,ok,paper,AMA FAQ explicitly includes pizza boxes whether clean or greasy
-rome,cardboard,True,,,,,ok,paper,AMA FAQ explicitly includes pizza boxes whether clean or greasy
+rome,cardboard,False,,,,,ok,paper,clean cardboard and paper packaging go in the blue paper stream
+rome,cardboard,True,,,,,ok,organic,AMA 2021 household guide: cardboard soiled with food (greasy pizza box) goes in organic
 cambridge,cardboard,False,,,,,ok,blue,clean/dry recyclable cardboard versus very dirty/food-left packaging
 cambridge,cardboard,True,,,,,ok,black,clean/dry recyclable cardboard versus very dirty/food-left packaging
 cambridge,plastic_film_bag,False,,,,False,ok,blue,

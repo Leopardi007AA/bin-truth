@@ -1,21 +1,24 @@
-# Video script v1 (with placeholders)
+# Video script v3 — rules-first, evidence-led
 
-Target: 2:30-2:50, maximum 3:00. 1920x1080, 30 fps. English voice, English subtitles. Placeholders are replaced only with numbers from `docs/EVAL.md`. About 130 words per minute.
+**Target runtime:** 2:45 (must stay within 2:30–2:50). 1920×1080. English voice-over and English subtitles in `docs/VIDEO_SUBTITLES.srt`. The screen demo uses manual item selection; photo classification is not active. The timing below includes short visual holds so the finished edit remains within the target. Record only after the team has rechecked the on-screen municipal citations.
 
 | Time | Visuals | Voice-over |
-|------|---------|------------|
-| 0:00-0:15 HOOK | Close-up of a milk carton in a hand, then two phone screens side by side (City A and City B) showing different bins | This is a milk carton. In one city it goes in the paper bin. In another, it goes with plastic and metal. Most recycling apps just say "recyclable", and stop there. |
-| 0:15-0:35 PROBLEM | On-screen text with ONE verified statistic and its source (or none). Photos of different bins | Wrong-bin mistakes are a major reason recycling gets contaminated. Not because people don't care, but because the rules change from city to city, and nobody has time to read a forty-page guide. *(Keep this sentence only if a verified source is in docs/SOURCES.md.)* |
-| 0:35-1:25 DEMO 1 | Live phone screen: pick city, take photo, follow-up question, result with citation, then Compare screen with 3 cities | Meet Bin-Truth. Pick your city, take a photo. Bin-Truth recognizes the item, asks only the question that matters here, is it greasy, and shows the right bin, with the exact line from your city's official guide. Switch cities and the answer changes. Same carton, three cities, three answers. |
-| 1:25-1:55 DEMO 2 | Blurry photo -> "I'm not sure" -> second photo. Then risk-coverage chart | And when it isn't sure, it says so. This photo is blurry, so Bin-Truth refuses to guess and asks for another shot. We tuned that threshold on separate calibration photos. When it does answer, it is right [X] percent of the time on our held-out benchmark. |
-| 1:55-2:25 EVIDENCE | Clean slide with 3 big numbers and benchmark photos | We built our own benchmark: [N] photos of [M] real objects, labeled by hand and never used for training. Overall accuracy is [X] percent, with confidence intervals in the repo. In a small pilot, [n] volunteers made [Y] percent fewer wrong-bin mistakes with the app. |
-| 2:25-2:50 FEASIBILITY + CLOSE | Architecture diagram (10 s), then logo, tagline, app and repo URLs, 3 s credits | Adding a city takes one document and one file. It took us [Z] hours for our third. It runs on a phone, it is open source, and it costs almost nothing to host. Next: a pilot with a local waste operator. Bin-Truth. The right bin, for your city. |
+|---|---|---|
+| 0:00–0:15 — Hook | Three-city compare screen; show a beverage carton and city labels. | A drink carton looks simple, but its correct destination can change by municipality. The label on the package alone does not tell you which local collection stream to use. |
+| 0:15–0:35 — Idea | Home screen, then select city and item manually. | Bin-Truth is a rules-first prototype for that decision. Choose a city and an item manually; the interface returns a cited local instruction, asks a follow-up when a missing detail matters, or says unknown rather than inventing an answer. |
+| 0:35–0:55 — Demo 1 | Rieti result; show the source quotation and open the ASM leaflet link. | In the Rieti example, select a beverage carton and read the rule attached to the ASM leaflet. This coverage is limited to the door-to-door zones described by that leaflet, not every address in the province. |
+| 0:55–1:20 — Demo 2 | Compare a food-soiled cardboard box across Cambridge, Rome and Rieti; keep source citations visible. | Now compare a food-soiled cardboard box. Cambridge's cited guidance routes it to residual waste; Rome's 2021 AMA household guide supports the current organic-waste rule; for Rieti, the available leaflet does not provide a defensible rule, so the app abstains. Follow each source on screen; these examples are not universal rules. |
+| 1:20–1:55 — How the decision works | Manual item fields; show `need_info`, then `unknown_rule`; no photo upload or classifier UI. | Bin-Truth does not currently recognise objects from photos. This demonstration uses manual item selection. The prototype separates item attributes from municipality rules and only shows an answer when the rule and evidence support it. If a missing detail changes the outcome, it can ask for that detail; if the sources do not settle the question, it returns unknown. |
+| 1:55–2:15 — What is implemented | Show rule registry, citations, validator output and test summary. | On this branch, the policy engine contains 40 cited rules across three municipalities and 72 deterministic golden cases. Those test the rule logic and software; they are not photo-classification results, sorting-accuracy measurements or environmental-impact evidence. |
+| 2:15–2:35 — Limits and data | Show dataset status card with 180 preliminary images / 57 groups; prominently show “not verified benchmark”. | A preliminary pack of 180 images in 57 object groups is in the repository. Its provenance, permissions and annotations still need review. It is not our verified benchmark. We have not trained a classifier or run a volunteer study. |
+| 2:35–2:45 — Close | Logo and GitHub URL; end card, no unsupported hosted-app URL. | Next, review sources, verify data and evaluate with people before making performance claims. Bin-Truth: local guidance, with evidence. |
 
-## Shooting checklist (Friday 18 December, 16:00-21:00)
+## Final-cut checklist
 
-- App online on a public URL, tested on a phone with mobile data; demo mode ready as plan B.
-- Three real items: milk carton, greasy pizza box, dirty tub. A blurry photo ready for the abstention scene.
-- Phone: Do Not Disturb on, battery above 80%, brightness high.
-- Quiet room, voice recorded sentence by sentence, noise reduction and normalise to -1 dB.
-- No recognisable faces, brands in the foreground, or plates.
-- Hand over to D by 21:30: `06_video_raw` with voice WAV, phone recordings, computer recordings, real shots, final script, numbers, images.
+- Keep the finished runtime between **2:30 and 2:50**; target 2:45. Include the complete on-screen source citations and readable English subtitles.
+- Say clearly that the demo uses manual item selection and that the photo classifier is not active. Do not imply that the app is publicly hosted.
+- Recheck municipal source interpretations with a team member before recording, especially the AMA rule and the applicability of the cited service areas. Rieti coverage is limited to the ASM leaflet zones.
+- Describe the 180-image package only as preliminary and unverified. Do not show identifiable people, private locations, or images before the team clears their provenance and permissions.
+- Do not show or say accuracy, F1, calibration, user-study, contamination or impact results; none are measured.
+- Record voice-over with a team member unless the use of an AI voice is explicitly approved and disclosed. Register each image, font, audio track and clip in `docs/ASSETS.md` before use.
+- Publish/upload only after the team confirms contributors, assets, source review and final destination URL.

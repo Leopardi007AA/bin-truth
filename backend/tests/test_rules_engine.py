@@ -46,11 +46,11 @@ def test_cambridge_asks_about_black_plastic_and_metallic_layer():
     assert decide(RULES["cambridge"], "plastic_film_bag", {"soiled": False, "has_metallic_layer": True})["status"] == "unknown_rule"
 
 
-def test_rome_pizza_box_rule_has_distinct_source_citation():
+def test_rome_soiled_cardboard_cites_the_2021_household_guide():
     result = decide(RULES["rome"], "cardboard", {"soiled": True})
     assert result["status"] == "ok"
-    assert result["bin"]["id"] == "paper"
-    assert result["citation"]["doc"] == "ama-paper-faq"
+    assert result["bin"]["id"] == "organic"
+    assert result["citation"]["doc"] == "ama-guida-famiglie-2021"
 
 
 def test_invalid_attribute_is_rejected():
