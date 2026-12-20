@@ -31,9 +31,9 @@ Scope: Rieti covers only the ASM door-to-door zones described in the linked leaf
 - Source: `docs/EVAL_pilot.md`, `ml/artifacts/eval/results.json`.
 - Limits: 9 test objects is too few for a population claim; the planned benchmark is 84 test and 36 calibration objects.
 
-## 4. Volunteer pilot (small)
+## 4. Volunteer study
 
-10 volunteers, 100 decisions per condition. Wrong-bin rate 37% without the app, 12% with it; difference -25 points (95% interval -33 to -17). Source and limits: `docs/STUDY.md`.
+No result. The only file analysed so far was a simulated test file, which is not evidence (`docs/STUDY.md`).
 
 ## 5. Not measured
 

@@ -19,6 +19,6 @@
 - Say clearly that the demo uses manual item selection and that the photo classifier is not active. Do not imply that the app is publicly hosted.
 - Recheck municipal source interpretations with a team member before recording, especially the AMA rule and the applicability of the cited service areas. Rieti coverage is limited to the ASM leaflet zones.
 - Describe the photos only as team-collected and the model only as a weak pilot. Do not show identifiable people or private locations in any photo.
-- Only quote the pilot numbers in `docs/EVAL_pilot.md`, with their limits. Quote the volunteer pilot only as in `docs/STUDY.md` (small pilot, 10 volunteers). Do not say or show contamination or impact results; none are measured.
+- Only quote the pilot numbers in `docs/EVAL_pilot.md`, with their limits. Do not quote any volunteer-study number: there is no real result. Do not say or show contamination or impact results; none are measured.
 - Record voice-over with a team member unless the use of an AI voice is explicitly approved and disclosed. Register each image, font, audio track and clip in `docs/ASSETS.md` before use.
 - Publish/upload only after the team confirms contributors, assets, source review and final destination URL.

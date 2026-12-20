@@ -10,7 +10,7 @@
 
 Recycling streams get contaminated when items go into the wrong bin, and the right bin depends on each municipality's own rules: beverage cartons, greasy cardboard, glass with caps. Generic guides name the material and ignore local rules. Bin-Truth targets one specific failure: wrong-bin disposal caused by confusion about local rules.
 
-**How we measure it.** We have not measured real-world impact and we claim none. We measure in three steps. (1) A held-out photo benchmark of real household items, never used for training. Only a pilot exists so far (9 test objects, results below). (2) A small volunteer pilot comparing wrong-bin rates with and without the app: 10 volunteers chose the wrong bin for 37% of items without the app and 12% with it, a difference of 25 percentage points (95% interval 17 to 33). It is a small pilot, not proof that the app works in general. (3) A field pilot with a waste operator, comparing contamination or rejection rates in pilot streets before and after launch. This step is planned, not done.
+**How we measure it.** We have not measured real-world impact and we claim none. We measure in three steps. (1) A held-out photo benchmark of real household items, never used for training. Only a pilot exists so far (9 test objects, results below). (2) A volunteer study comparing wrong-bin rates with and without the app. It has not been analysed, so we report no result. (3) A field pilot with a waste operator, comparing contamination or rejection rates in pilot streets before and after launch. This step is planned, not done.
 
 ## Inspiration
 
@@ -34,7 +34,7 @@ We also built the vision side as a pilot: a team-collected photo set (339 photos
 
 **Photo pilot.** On a frozen test of 25 photos of 9 objects, opened once, the classifier reached 24% top-1 accuracy (object-clustered 95% interval 6% to 37%) and macro-F1 of 0.13. Temperature scaling lowered the expected calibration error from 0.37 to 0.18, which is still high. The calibrated threshold never reached our 95% target, so the model answered 0 of 25 photos. That is the correct behaviour for a model this weak, and we did not lower the target to make it answer. The classifier is therefore not used in the demo.
 
-**Volunteer pilot.** 10 volunteers each decided the bin for 10 items without the app and for 10 items with it, 100 decisions per condition. The wrong-bin rate was 37% without the app (37 of 100) and 12% with it (12 of 100). The difference is 25 percentage points, with a 95% interval of 17 to 33 from a paired bootstrap that resamples whole volunteers. Every volunteer made fewer or equally many mistakes with the app. This is a small pilot: it does not control for learning effects, observer bias or sampling, and it says nothing about contamination in real collection streams.
+**Volunteer study.** No result is reported. A small volunteer study is planned; any figure will be published only from real, human-recorded answers.
 
 **Not measured.** Per-city right-bin rate of the full pipeline, contamination reduction, environmental impact, time to add a city.
 
@@ -52,15 +52,15 @@ The material is not the answer: the same item has different answers in different
 
 ## Limitations
 
-Three cities only, and Rieti covers only the ASM door-to-door zones. Rules can differ by address and change over time. Manual item selection, no photo recognition in the demo. The pilot classifier is weak (24% top-1, 9 test objects) and the benchmark is small. The volunteer pilot has only 10 people and 10 items per condition, and it does not control for learning effects or observer bias. No impact measurement on real collection streams. The final human review of the source interpretations is still pending, in particular AMA's battery and textile pages.
+Three cities only, and Rieti covers only the ASM door-to-door zones. Rules can differ by address and change over time. Manual item selection, no photo recognition in the demo. The pilot classifier is weak (24% top-1, 9 test objects) and the benchmark is small. There is no volunteer-study result. No impact measurement on real collection streams. The final human review of the source interpretations is still pending, in particular AMA's battery and textile pages.
 
 ## What's next
 
-Collect the full photo benchmark (84 test and 36 calibration objects), then retrain and recalibrate on a new, unopened test set. Repeat the volunteer pilot with more people and more cities. Run a field pilot with a waste operator. Let municipalities submit their own rule files, with human review.
+Collect the full photo benchmark (84 test and 36 calibration objects), then retrain and recalibrate on a new, unopened test set. Run and analyse the volunteer study with real participants, then repeat it with more people and more cities. Run a field pilot with a waste operator. Let municipalities submit their own rule files, with human review.
 
 ## How we used AI
 
-AI assistants (Claude and Manus) helped draft code, tests, the first pass of the rule YAML from official sources, and documentation. People label and check the photos, and every number comes from the evaluation scripts. No benchmark label, result or study data was generated by AI: the volunteer answers were recorded by people, and an assistant only ran our bootstrap script on the recorded file. Details: docs/AI_USAGE.md in the repository.
+AI assistants (Claude and Manus) helped draft code, tests, the first pass of the rule YAML from official sources, and documentation. People label and check the photos, and every number comes from the evaluation scripts. No benchmark label, result or study data was generated by AI: no participant data was created by AI, and we report no volunteer-study result. Details: docs/AI_USAGE.md in the repository.
 
 ## Credits
 
