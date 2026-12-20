@@ -1,43 +1,89 @@
 1
-00:00:00,000 --> 00:00:07,000
-This is a drinks carton. In one city it goes in the paper bin.
+00:00:00,000 --> 00:00:08,000
+A drink carton looks simple, but its
+destination can change by municipality.
 
 2
-00:00:07,000 --> 00:00:15,000
-In another it goes in mixed recycling. Most apps just say "recyclable".
+00:00:08,000 --> 00:00:15,000
+The package label alone cannot tell you
+which local stream to use.
 
 3
 00:00:15,000 --> 00:00:25,000
-Bin-Truth answers with the rule of your city, and shows where the rule comes from.
+Bin-Truth is a rules-first prototype.
+Choose a city and item manually.
 
 4
 00:00:25,000 --> 00:00:35,000
-If it has no reliable rule, it says so instead of guessing.
+It shows cited guidance and asks when
+a detail matters—or says unknown.
 
 5
 00:00:35,000 --> 00:00:45,000
-Pick Rieti and the carton: the blue paper bin,
+For Rieti, select a beverage carton
+and open the ASM leaflet source.
 
 6
 00:00:45,000 --> 00:00:55,000
-with the exact line from the ASM leaflet and a link to it.
+That guidance applies to the leaflet's
+door-to-door zones, not every address.
 
 7
-00:00:55,000 --> 00:01:08,000
-A greasy pizza box: Cambridge says black residual bin. Rome says organic.
+00:00:55,000 --> 00:01:05,000
+Now compare a food-soiled cardboard box.
+Cambridge says residual waste.
 
 8
-00:01:08,000 --> 00:01:20,000
-Rieti: unknown rule. The leaflet never mentions pizza boxes, so we do not invent an answer.
+00:01:05,000 --> 00:01:15,000
+Rome's 2021 AMA guide supports
+the current organic-waste rule.
 
 9
-00:01:20,000 --> 00:01:40,000
-When the answer depends on something we do not know, it asks one question, only if it would change the bin.
+00:01:15,000 --> 00:01:20,000
+For Rieti, the leaflet gives no
+defensible rule.
 
 10
-00:01:40,000 --> 00:01:55,000
-One YAML file per city. Every rule has a page and a quote. The photo classifier is not trained yet, so it is off.
+00:01:20,000 --> 00:01:30,000
+Bin-Truth does not currently recognise
+objects from photos.
 
 11
+00:01:30,000 --> 00:01:40,000
+This demo uses manual item selection.
+The classifier is not active.
+
+12
+00:01:40,000 --> 00:01:50,000
+The prototype separates item attributes
+from each municipality's rules.
+
+13
+00:01:50,000 --> 00:01:55,000
+If sources do not settle it,
+it returns unknown.
+
+14
 00:01:55,000 --> 00:02:05,000
-Bin-Truth. The right bin, for your city, with the source.
+This branch has 40 cited rules
+across three municipalities.
+
+15
+00:02:05,000 --> 00:02:15,000
+Its 72 golden cases test rule logic,
+not image or sorting accuracy.
+
+16
+00:02:15,000 --> 00:02:25,000
+A preliminary pack of 180 images
+in 57 object groups is in the repository.
+
+17
+00:02:25,000 --> 00:02:35,000
+Its provenance, permissions and labels
+need review; it is not a benchmark.
+
+18
+00:02:35,000 --> 00:02:45,000
+No model or volunteer study is complete.
+Review, verify and evaluate before claims.
