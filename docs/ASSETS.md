@@ -17,4 +17,4 @@ Rules: own material first; free licences only; no watermark (checked at 100% zoo
 
 ## Credits
 
-_Filled in before submission (shown in the video end card and at the bottom of the Devpost text)._
+Bin-Truth team: Giacomo Valeri, Lord-Ema, Leopardi007AA and the fourth team member (team to confirm the names exactly as they appear on Devpost). No stock images, music or third-party illustrations are used. Atkinson/Inter fonts are not bundled; the UI uses system fonts.

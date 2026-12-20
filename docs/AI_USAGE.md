@@ -1,15 +1,21 @@
 # AI use and human-review boundaries
 
-AI assistants were used to help inspect the repository and team guides, draft implementation code/tests, and structure a first pass of the municipality rule YAML from official source material. Online page/PDF text was checked against official city/waste-service sources during preparation on 2026-12-16. This is **not a claim that role A or D has completed the final manual sign-off**: a team member must still verify each live citation and applicability to the relevant address/service before submission. On 2026-12-19 the AMA paper FAQ citation was replaced with AMA's June 2021 household guide, which was read in full; this changed Rome's soiled-cardboard rule from paper to organic. AMA's battery and textile pages could not be retrieved; open them and re-confirm the quotations before public release.
+Last updated 2026-12-20. This file lists where AI assistants were used and what people on the team still own.
 
-AI was not used in this recovery to create, infer, or label benchmark photographs; no synthetic benchmark images or model metrics were created. All `rules/golden_cases.csv` rows are deterministic rule-engine fixtures, not image labels. Any future benchmark ground truth must be assigned and independently checked by people on the team.
+## What AI assistants did
 
-A preliminary package of 180 images in 57 object groups is present under `data/preliminary/foto2/`. Its source, permission status, annotation origin and labels have not been verified here. This record does not make a claim about whether AI was used to create historical annotations in that package. Do not use its contents or labels as ground truth until the team documents their origin, rights, human review and split.
+- **Rules and sources (roles A/D).** Claude (Anthropic) and Manus helped draft the repository structure, the municipality YAML files, the citation validator and the tests. On 2026-12-19 an assistant re-read the official ASM Rieti leaflet, the Greater Cambridge pages and AMA Roma's June 2021 household guide with an automated page reader and compared each quoted phrase. It replaced an unverifiable AMA FAQ citation with the 2021 guide, which changed Rome's soiled-cardboard rule from paper to organic. This was an automated read. AMA's battery and textile pages, and the ASM "porta a porta 2026" page, could not be retrieved.
+- **ML pipeline (role B).** Manus helped write data preparation, frame extraction, training and ONNX export, calibration, evaluation and the volunteer-study bootstrap code, with tests. The pilot model (`pilot_v1`) was trained by running that code on the team's photos.
+- **Web app and docs (role C and A).** Assistants helped write parts of the web interface, API tests, the Dockerfile and CI, the Devpost draft, the video script and subtitles, the evidence pack and the screenshots/diagram in `docs/images/`. Screen recordings for the video were produced by running the real app.
+- **A separate Manus project** (a React/TypeScript app with fictional cities and a demo classifier, found in the team Drive on 2026-12-20) is **not** part of this repository or submission.
 
-No image classifier was trained in this recovery; no verified team benchmark labels, calibration or performance figures exist. The model card and evaluation docs mark weights, labels, calibration and performance results as absent. No Devpost submission or technical account creation for roles B/C was made.
+## What AI did not do
 
-## Role B implementation on 2026-12-18
+- AI did not label, verify or generate any benchmark photo. Labels were made by one team member and rechecked by a second member on a 20% sample (`docs/LABEL_VERIFICATION.md`). The class and description text that first appeared in the label files was suggested by an assistant from visual inspection; the team states that all 339 labels were then verified by people.
+- AI did not choose the abstention target or lower it to get more answers. The test split was opened once (`docs/EVAL_pilot.md`).
+- AI did not run, simulate or analyse the volunteer study, and did not create any participant data or result.
+- AI did not submit the Devpost entry, record the voice-over, or approve any source.
 
-Manus read the role B guide and repository, then helped write dataset preparation, frame extraction, training/ONNX export, artifact validation, calibration, final evaluation, volunteer-study bootstrap, operational commands and tests. Work was split across implementation agents and integrated against the existing API and taxonomy. Automated checks validate software behavior; temporary deterministic test images/arrays do not represent collected waste or measured model performance.
+## Human review still due
 
-The team explicitly confirmed that no team-collected photos/videos are available. No benchmark labels were inferred in this recovery, no classifier was trained, and no final model, calibration or performance figures were fabricated. The original Kaggle and TACO source pages were opened to document class/permission constraints. The team must review the code and methodology, resolve permissions for all image material (including the preliminary package), collect and independently label suitable data, and run the scientific pipeline before claiming ML results. No Devpost submission or account creation was performed.
+A team member must open each cited source and confirm the quotation and its applicability to the address or service area, especially AMA's battery and textile pages. Municipal interpretations are not legal or official advice. The recorded reviewer names in the label files are generic roles; the team keeps the real record.
