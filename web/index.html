@@ -7,32 +7,16 @@
   <title>Bin-Truth — local rules</title>
   <link rel="stylesheet" href="/assets/styles.css">
 </head>
-<body>
+<body data-api="true">
   <main class="shell">
-    <header class="top">
-      <div class="mark">BT</div>
-      <div><p class="eyebrow">WASTE, WITHOUT GUESSWORK</p><h1>Bin-Truth</h1></div>
-      <span id="health" class="pill">Checking service…</span>
-    </header>
-    <section class="hero">
-      <p class="eyebrow">CITY RULES ARE NOT UNIVERSAL</p>
-      <h2>Choose the item.<br><em>Check your city.</em></h2>
-      <p class="lede">A cited, municipality-specific answer — or an honest “not enough information”.</p>
-      <div id="model-note" class="notice" role="status">Image recognition is not available until the team supplies real photos and a verified model. Use manual item selection below.</div>
-    </section>
-    <section class="panel">
-      <h3>Manual lookup</h3>
-      <form id="decision-form">
-        <div class="grid">
-          <label>Municipality<select id="municipality" required></select></label>
-          <label>Item category<select id="item" required></select></label>
-        </div>
-        <div id="attributes" class="attributes"></div>
-        <div class="actions"><button type="submit">Find the right stream</button><button id="compare" class="secondary" type="button">Compare all cities</button></div>
-      </form>
-    </section>
-    <section id="result" class="result" aria-live="polite" hidden></section>
-    <footer><p>Prototype status: rule engine and source records are under review. Always follow the local waste-service instructions for your address.</p><a href="/docs" target="_blank" rel="noreferrer">API docs</a></footer>
+    <header class="top"><a class="brand" href="/" aria-label="Bin-Truth home"><span class="mark" aria-hidden="true">BT</span><span><span class="eyebrow">WASTE, WITHOUT GUESSWORK</span><strong>Bin-Truth</strong></span></a><span id="health" class="pill" role="status">Loading local rules…</span></header>
+    <section class="hero" aria-labelledby="page-title"><p class="eyebrow">CITY RULES ARE NOT UNIVERSAL</p><h1 id="page-title">Know the bin.<br><em>By your city.</em></h1><p class="lede">Get a local answer with its source — or a clear “not enough information”.</p><div id="model-note" class="notice" role="status">The pilot model is available to the API but abstains on all 25 held-out test photos. You can still check local rules manually.</div></section>
+    <nav class="tabs" aria-label="Main sections"><button class="tab active" type="button" data-view="scan" aria-pressed="true">Scan</button><button class="tab" type="button" data-view="compare" aria-pressed="false">Compare cities</button><button class="tab" type="button" data-view="info" aria-pressed="false">Info</button></nav>
+    <section id="screen-scan" class="screen" aria-labelledby="scan-title"><div class="panel"><div class="panel-heading"><span class="step">01</span><div><h2 id="scan-title">Check an item</h2><p>Choose the place first. Rules can differ from one city to another.</p></div></div><label class="field" for="municipality">Your municipality<select id="municipality" required><option value="">Loading cities…</option></select></label><form id="scan-form"><label class="upload" for="photo-input"><input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><span class="upload-icon" aria-hidden="true">＋</span><strong>Take a photo or choose an image</strong><span class="muted">JPEG, PNG or WebP · up to 6 MB</span></label><div id="photo-preview-wrap" class="photo-preview" hidden><img id="photo-preview" alt="Preview of the selected item"><button id="retake" class="text-button" type="button">Choose another photo</button></div><div class="actions"><button id="scan-button" type="submit">Check this photo</button><button id="open-manual" class="secondary" type="button">Choose item manually</button></div></form><p class="small-note">No item label is guessed when a verified photo model is unavailable.</p></div><section id="abstain-card" class="abstain panel" aria-labelledby="abstain-title" hidden><span class="status unknown_rule">No confident photo identification</span><h2 id="abstain-title">I’m not sure — and won’t guess.</h2><p id="abstain-message">Choose the item below to continue with your city’s rules.</p><div id="category-grid" class="category-grid" aria-label="Choose the item category"></div></section><section id="manual-panel" class="panel" aria-labelledby="manual-title" hidden><div class="panel-heading"><span class="step">02</span><div><h2 id="manual-title">Choose the item</h2><p>We’ll ask a follow-up only if it changes the local answer.</p></div></div><form id="manual-form"><label class="field" for="item">Item category<select id="item" required><option value="">Choose a category</option></select></label><div id="attributes" class="attributes"></div><div class="actions"><button type="submit">Find the right stream</button></div></form></section><section id="result" class="result" aria-live="polite" aria-atomic="true" hidden></section></section>
+    <section id="screen-compare" class="screen" aria-labelledby="compare-title" hidden><div class="panel"><div class="panel-heading"><span class="step">↔</span><div><h2 id="compare-title">Same item, different rules</h2><p>Compare how the selected item is handled in each listed municipality.</p></div></div><label class="field" for="compare-item">Item category<select id="compare-item"><option value="">Choose a category</option></select></label><div id="compare-attributes" class="attributes"></div><div class="actions"><button id="compare-button" type="button">Compare city guidance</button></div></div><section id="compare-result" class="result" aria-live="polite" aria-atomic="true" hidden></section></section>
+    <section id="screen-info" class="screen" aria-labelledby="info-title" hidden><div class="panel info-panel"><p class="eyebrow">HOW BIN-TRUTH WORKS</p><h2 id="info-title">Local rules, shown with their sources.</h2><ol class="how-list"><li><strong>Choose a municipality.</strong> This prototype contains rules for Rieti, Rome and Cambridge.</li><li><strong>Identify the item.</strong> The API loads the repository’s pilot model, but its threshold abstained on all 25 held-out test photos.</li><li><strong>Answer only what matters.</strong> If an item’s condition changes the destination, the app asks a follow-up.</li><li><strong>Check the evidence.</strong> Results link to the source record and show the quoted wording when available.</li></ol><div class="notice warning"><strong>Limitations.</strong> The pilot classifier reached 24% top-1 accuracy on a small 25-photo test, and its frozen threshold τ=1.01 answered 0/25. That is not reliable photo recognition. Pages itself is static and has no inference endpoint; registry source review is still pending.</div><h3>Photo privacy</h3><p>On GitHub Pages, a selected photo stays in this browser and is not uploaded. The FastAPI endpoint reads uploads in memory and does not save photo files; its pilot model currently abstains on all 25 held-out test photos. No analytics are used.</p><h3>Demo mode</h3><p>Open this page with <code>?demo=1</code> to show six quick rule-flow scenarios. They are manual examples, not photos, benchmark samples or classifier predictions.</p><div class="actions"><a class="button-link secondary" href="https://github.com/Leopardi007AA/bin-truth" target="_blank" rel="noreferrer">Open the source repository</a><a class="button-link secondary" href="https://github.com/Leopardi007AA/bin-truth/issues/new?title=Bin-Truth%20feedback" target="_blank" rel="noreferrer">Report an issue</a></div></div></section>
+    <section id="demo-panel" class="panel demo-panel" aria-labelledby="demo-title" hidden><div class="panel-heading"><span class="step">DEMO</span><div><h2 id="demo-title">Try a rule-flow example</h2><p>These scenarios exercise the local rules only. They do not represent photo recognition.</p></div></div><div id="demo-grid" class="demo-grid"></div></section>
+    <footer><span>Prototype · verify local collection guidance for your address.</span><a href="https://github.com/Leopardi007AA/bin-truth" target="_blank" rel="noreferrer">Source repository</a></footer>
   </main>
   <script src="/assets/rules-engine.js" defer></script>
   <script src="/assets/app.js" defer></script>
