@@ -75,15 +75,15 @@ not image or sorting accuracy.
 
 16
 00:02:15,000 --> 00:02:25,000
-A preliminary pack of 180 images
-in 57 object groups is in the repository.
+We also trained a small pilot model on 339 photos.
+On a frozen test of 25 photos it was right 24 percent of the time.
 
 17
 00:02:25,000 --> 00:02:35,000
-Its provenance, permissions and labels
-need review; it is not a benchmark.
+It never reached our confidence target, so it always says it is unsure.
+We do not use it in this demo.
 
 18
 00:02:35,000 --> 00:02:45,000
-No model or volunteer study is complete.
-Review, verify and evaluate before claims.
+No volunteer study yet. Next: more data, then measure with people.
+Bin-Truth: local guidance, with evidence.
