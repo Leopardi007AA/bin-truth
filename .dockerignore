@@ -1,6 +1,13 @@
 __pycache__
+*.py[cod]
 .git
+.venv
 data
-ml
 benchmark
 *.mp4
+ml/**
+!ml/artifacts/
+ml/artifacts/**
+!ml/artifacts/model.onnx
+!ml/artifacts/labels.json
+!ml/artifacts/calibration.json
