@@ -1,6 +1,6 @@
 # Evidence pack
 
-This file collects what the repository can actually show today. Nothing here is a user-study or impact result.
+This file collects what the repository can actually show today. Section 4 holds a small volunteer pilot; nothing here is an impact result.
 
 ## 1. Same item, different answers by city (computed from the rule files)
 
@@ -31,6 +31,10 @@ Scope: Rieti covers only the ASM door-to-door zones described in the linked leaf
 - Source: `docs/EVAL_pilot.md`, `ml/artifacts/eval/results.json`.
 - Limits: 9 test objects is too few for a population claim; the planned benchmark is 84 test and 36 calibration objects.
 
-## 4. Not measured
+## 4. Volunteer pilot (small)
 
-Volunteer study, per-city right-bin rate of the full pipeline, contamination reduction, environmental impact, time to add a city, latency of a hosted app.
+10 volunteers, 100 decisions per condition. Wrong-bin rate 37% without the app, 12% with it; difference -25 points (95% interval -33 to -17). Source and limits: `docs/STUDY.md`.
+
+## 5. Not measured
+
+Per-city right-bin rate of the full pipeline, contamination reduction, environmental impact, time to add a city, latency of a hosted app.

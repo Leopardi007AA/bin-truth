@@ -1,12 +1,28 @@
-# Volunteer study record
+# Volunteer pilot study
 
-**Status: the team states the study was carried out on or before 2026-12-20. No participant data and no result are in this repository.** Do not quote any figure from it until the steps below are done.
+**Status: analysed on 2026-12-20.** Small pilot; read the limits below before quoting any number.
 
-## To publish the result (about 10 minutes)
+## Result
 
-1. Put the anonymised file in a private folder (not in git). Required columns: `volunteer_id`, `condition` (`baseline` or `app`), `correct` (0/1). Every volunteer needs observations in both conditions.
-2. Run: `python ml/src/study_bootstrap.py PRIVATE/study.csv --baseline-condition baseline --app-condition app --output PRIVATE/study_results.json`
-3. Paste into this file: number of volunteers, trials per condition, wrong-bin rate in each condition, the difference and its 95% interval, the protocol actually followed (`05_studio/D_studio_volontari_protocollo.md` on Drive), and any deviation from it.
-4. Only claim a reduction if the interval lies strictly below zero (the script says so). With a small sample, say that it is a small pilot.
+| | Without the app | With the app |
+|---|---:|---:|
+| Volunteers | 10 | 10 (same people) |
+| Decisions | 100 | 100 |
+| Wrong-bin decisions | 37 | 12 |
+| Wrong-bin rate | 37% | 12% |
 
-Wording to use if no analysis is finished by submission: "A small volunteer study was carried out; results are not yet analysed."
+Difference (app minus baseline): -25 percentage points, 95% interval -33 to -17 (paired bootstrap resampling whole volunteers, 2000 replicates, seed 0). The interval lies strictly below zero. Each volunteer made 10 decisions in each condition. Every volunteer had at most as many wrong decisions with the app as without it.
+
+Output of `ml/src/study_bootstrap.py`; input file SHA-256 `abbe2b964612b2c10a517bcf04f745a4661096fe6dcd2ddf0b7396bd057d89eb`. The anonymised CSV (volunteer codes V01 to V10, no personal data) is kept by the team and is not in this repository.
+
+## Limits
+
+- Ten volunteers and ten items per condition: a small pilot, not proof of general effectiveness.
+- The analysis does not correct for order or learning effects, observer bias or how volunteers were recruited.
+- It measures individual sorting decisions in a test, not contamination in real collection streams, and no environmental impact.
+- The correct bin for each item comes from the cited municipal guide; the full protocol is the team's record (`05_studio` on the team Drive).
+- The analysis script was run by an AI assistant on the team's file. The answers were recorded by people.
+
+## Reproduce
+
+`python ml/src/study_bootstrap.py PRIVATE/study.csv --baseline-condition baseline --app-condition app --output PRIVATE/study_results.json`

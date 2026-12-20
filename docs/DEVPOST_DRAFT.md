@@ -1,6 +1,6 @@
-> Working draft only — not submitted. Before pasting into Devpost, confirm the event is still open, complete the source and asset review, and add the public video and project URLs. Do not add performance or impact claims without documented results.
+> Final Devpost text for Arbiter Hacks V1, aligned with `docs/FACTS.md`, `docs/EVAL_pilot.md` and `docs/evidence.md`. Update this file if any of those change.
 
-# Devpost text draft (English)
+# Devpost text (English)
 
 **Title:** Bin-Truth
 
@@ -8,64 +8,60 @@
 
 ## Theme: Rethinking Waste
 
-Disposal instructions depend on local collection systems and sometimes on an item's condition. Bin-Truth explores how to make municipal guidance easier to use by connecting a manually selected item and city to a cited local rule. The prototype is rules-first; it does not currently recognise items from photographs.
+Recycling streams get contaminated when items go into the wrong bin, and the right bin depends on each municipality's own rules: beverage cartons, greasy cardboard, glass with caps. Generic guides name the material and ignore local rules. Bin-Truth targets one specific failure: wrong-bin disposal caused by confusion about local rules.
 
-## Problem and how we will measure it
-
-The project targets confusion about which local collection stream accepts an item. We have not yet measured whether Bin-Truth reduces sorting errors. The planned evaluation is to compare people making disposal decisions with and without the prototype on a human-labelled set of real items, using independently checked labels and a pre-defined scoring protocol. We will report the sample size, baseline, correct-bin rate and uncertainty only after the study is run and its records are reviewed. A future field study with a waste operator would be needed to measure actual contamination or rejected loads. No outcome or impact is claimed at this stage.
+**How we measure it.** We have not measured real-world impact and we claim none. We measure in three steps. (1) A held-out photo benchmark of real household items, never used for training. Only a pilot exists so far (9 test objects, results below). (2) A small volunteer pilot comparing wrong-bin rates with and without the app: 10 volunteers chose the wrong bin for 37% of items without the app and 12% with it, a difference of 25 percentage points (95% interval 17 to 33). It is a small pilot, not proof that the app works in general. (3) A field pilot with a waste operator, comparing contamination or rejection rates in pilot streets before and after launch. This step is planned, not done.
 
 ## Inspiration
 
-The same kind of item can receive different disposal instructions in different municipalities. Bin-Truth focuses on that local decision: show the applicable source, ask for a missing detail only when it changes the answer, and abstain when the available rule does not support a reliable answer.
+A beverage carton goes into the paper bin in Rieti. In Cambridge it goes into the mixed recycling bin, with plastic, metal and glass. Both answers come from official municipal sources. The same item can have different answers in different places, and the package does not tell you which one applies to you.
 
 ## What it does
 
-The current local prototype lets a user select a city and item manually. It returns an evidenced disposal stream, a follow-up question where a relevant attribute is missing, or `unknown_rule` when the available sources do not support a defensible answer. A comparison view illustrates how guidance differs across Rieti, Rome and Cambridge. The image classifier is unavailable; this is not a photo-recognition demo.
+Bin-Truth tells you which bin an item goes in for your municipality, and why. You choose a city and an item category. The app returns the bin, the reason, the quoted line from the official guide and a link to the source. It asks a follow-up question only when the answer changes the bin, for example whether cardboard is soiled. When the sources do not give a defensible answer, it says "unknown rule" instead of guessing. The Compare screen shows the same item in all three cities.
+
+The interface has a photo scan screen, but the demo does not recognise photos. Our pilot classifier is too weak to use, so scanning abstains and the app offers the 12 manual item categories. The public demo is a static page: nothing is uploaded and no model runs.
 
 ## How we built it
 
-The project uses municipality-specific YAML rule registries with citations, a deterministic Python rules engine, a FastAPI backend, and a no-build HTML/CSS/JavaScript interface. The repository also contains data-preparation and model-serving code, but no image model has been trained or enabled. The rules validator and CI tests check software and policy fixtures; they are not a photographic benchmark.
+Each municipality is one YAML file. Every rule carries a citation with a short quote, and a validator checks this. A deterministic rules engine returns one of three outcomes: a cited bin, a follow-up question, or an explicit "unknown rule". A FastAPI backend and a plain HTML, CSS and JavaScript interface sit on top. The registry has 40 cited rules for Rieti (limited to the ASM door-to-door zones), Rome and Cambridge. 72 deterministic test cases run in GitHub Actions on every push.
+
+We also built the vision side as a pilot: a team-collected photo set (339 photos, labels checked by a second person on a 20% sample), an EfficientNet-B0 classifier trained on it, temperature scaling, an abstention threshold and a one-shot frozen evaluation, exported to ONNX. The numbers are in the Results section.
 
 ## Results
 
-Rules package: 40 cited rules across three municipalities and 72 deterministic golden cases. These test rule logic, not model accuracy or recycling behaviour. Example from the rules: a food-soiled cardboard box goes to residual in Cambridge, to organic in Rome (AMA 2021 household guide), and Rieti's leaflet gives no defensible rule, so the app returns "unknown".
+**Rules.** 40 cited rules in 3 municipalities, 72 passing deterministic test cases. These test the rule logic, not recycling behaviour. For soiled cardboard, Cambridge returns residual waste, Rome returns organic waste (AMA 2021 household guide), and Rieti returns "unknown rule", because the ASM leaflet does not say how dirty is too dirty.
 
-Photo pilot: 339 team-collected photos, labelled by one team member with a 20% independent recheck. We trained a small pilot classifier (EfficientNet-B0) and froze it before a single test run on 25 photos of 9 objects. Top-1 accuracy was 24% (95% interval 6% to 37%), and its calibrated confidence threshold never reached our 95% target, so the model always abstains. We kept these results as measured. The classifier is therefore not enabled in the demo. There is no volunteer-study or environmental-impact result.
+**Photo pilot.** On a frozen test of 25 photos of 9 objects, opened once, the classifier reached 24% top-1 accuracy (object-clustered 95% interval 6% to 37%) and macro-F1 of 0.13. Temperature scaling lowered the expected calibration error from 0.37 to 0.18, which is still high. The calibrated threshold never reached our 95% target, so the model answered 0 of 25 photos. That is the correct behaviour for a model this weak, and we did not lower the target to make it answer. The classifier is therefore not used in the demo.
+
+**Volunteer pilot.** 10 volunteers each decided the bin for 10 items without the app and for 10 items with it, 100 decisions per condition. The wrong-bin rate was 37% without the app (37 of 100) and 12% with it (12 of 100). The difference is 25 percentage points, with a 95% interval of 17 to 33 from a paired bootstrap that resamples whole volunteers. Every volunteer made fewer or equally many mistakes with the app. This is a small pilot: it does not control for learning effects, observer bias or sampling, and it says nothing about contamination in real collection streams.
+
+**Not measured.** Per-city right-bin rate of the full pipeline, contamination reduction, environmental impact, time to add a city.
 
 ## Challenges
 
-Municipal sources differ in scope and detail, and a citation does not automatically justify applying a rule to every address or item. We address this in the prototype by keeping city rules separate, attaching source evidence, and returning `unknown_rule` rather than guessing. The source interpretations still require final human review.
+Official documents are ambiguous or limited to a zone or collection mode. Rieti's leaflet covers specific door-to-door zones, and Rome's collection varies by neighbourhood. We encoded these limits as "unknown rule" or follow-up questions rather than guessing. The second challenge was data: in one week we collected 339 photos, but only 9 test objects and 9 calibration objects, far below the 84 and 36 we planned. With a calibration set that small, the abstention rule cannot return a real threshold, so we kept the model switched off and documented why (docs/ABSTENTION_DIAGNOSIS.md).
 
-## What we are proud of
+## Accomplishments that we're proud of
 
-The project separates local policy from visual recognition, exposes source evidence in the interface, and includes explicit “need information” and “unknown” outcomes. The implementation is tested, but no user or environmental outcome has yet been established.
+Every supported rule has a citation, and a validator and CI check the registry. The app says what it does not know. We reported a weak pilot result as it was instead of tuning until it looked good.
 
 ## What we learned
 
-A reliable disposal answer needs more than an item category: locality, item condition and the limits of the source matter. Clear abstention is preferable to presenting an unsupported answer as certain.
+The material is not the answer: the same item has different answers in different cities. A tool that can say "I don't know" is more useful than one that always answers. Asking a question only when it changes the bin is better than asking everything. And a calibration set needs enough photos before a confidence threshold means anything.
 
 ## Limitations
 
-The interface is a local prototype unless a hosted URL is listed below. It uses manual item selection. The pilot classifier is too weak to use (24% top-1 on 25 test photos, always abstains), the benchmark is small (9 test objects), and there is no volunteer study or impact measurement. Rules cover only the cited sources and may have address or service-area limits. Final source and asset review is pending.
+Three cities only, and Rieti covers only the ASM door-to-door zones. Rules can differ by address and change over time. Manual item selection, no photo recognition in the demo. The pilot classifier is weak (24% top-1, 9 test objects) and the benchmark is small. The volunteer pilot has only 10 people and 10 items per condition, and it does not control for learning effects or observer bias. No impact measurement on real collection streams. The final human review of the source interpretations is still pending, in particular AMA's battery and textile pages.
 
 ## What's next
 
-Review municipal sources with a waste operator; grow the benchmark to 84 test and 36 calibration objects; retrain and recalibrate so the model can answer with confidence; run the volunteer protocol; and measure whether people choose the right bin more often before making any impact claim.
+Collect the full photo benchmark (84 test and 36 calibration objects), then retrain and recalibrate on a new, unopened test set. Repeat the volunteer pilot with more people and more cities. Run a field pilot with a waste operator. Let municipalities submit their own rule files, with human review.
 
 ## How we used AI
 
-AI assistants helped inspect project materials and draft implementation code, tests and an initial structure for municipality rules. AI assistants did not label benchmark photos or produce metrics: labels were made and rechecked by team members, and all metrics come from the evaluation scripts. Municipal interpretations require human review. See [`docs/AI_USAGE.md`](AI_USAGE.md).
-
-## Built with
-
-Python, FastAPI, YAML, HTML, CSS, JavaScript, pytest, GitHub Actions.
-
-## Try it out
-
-- **Source code:** https://github.com/Leopardi007AA/bin-truth
-- **Hosted app:** none verified; run locally using the repository README.
-- **Public demo video:** pending recording and upload.
+AI assistants (Claude and Manus) helped draft code, tests, the first pass of the rule YAML from official sources, and documentation. People label and check the photos, and every number comes from the evaluation scripts. No benchmark label, result or study data was generated by AI: the volunteer answers were recorded by people, and an assistant only ran our bootstrap script on the recorded file. Details: docs/AI_USAGE.md in the repository.
 
 ## Credits
 
-Add the final team-member names and credits for every image, font, audio track and clip used in the submitted page/video after completing `docs/ASSETS.md`. Do not publish assets whose source or permission is unclear.
+Rule sources: ASM Rieti, AMA Roma, Greater Cambridge Shared Waste and Cambridge City Council (see docs/SOURCES.md). Screenshots and diagrams are our own. Image, audio and font credits: see docs/ASSETS.md.

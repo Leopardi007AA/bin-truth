@@ -13,7 +13,7 @@ Last updated 2026-12-20. This file lists where AI assistants were used and what 
 
 - AI did not label, verify or generate any benchmark photo. Labels were made by one team member and rechecked by a second member on a 20% sample (`docs/LABEL_VERIFICATION.md`). The class and description text that first appeared in the label files was suggested by an assistant from visual inspection; the team states that all 339 labels were then verified by people.
 - AI did not choose the abstention target or lower it to get more answers. The test split was opened once (`docs/EVAL_pilot.md`).
-- AI did not run, simulate or analyse the volunteer study, and did not create any participant data or result.
+- AI did not create, simulate or complete any participant data. The volunteer answers were recorded by people. An assistant only ran the team's bootstrap script on the recorded file (2026-12-20); the numbers in `docs/STUDY.md` come from that script's output.
 - AI did not submit the Devpost entry, record the voice-over, or approve any source.
 
 ## Human review still due
