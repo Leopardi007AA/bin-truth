@@ -1,0 +1,14 @@
+[
+  "paper",
+  "cardboard",
+  "carton_composite",
+  "glass",
+  "metal_can",
+  "plastic_bottle",
+  "plastic_container",
+  "plastic_film_bag",
+  "food_waste",
+  "battery",
+  "textile_shoes",
+  "other_non_recyclable"
+]

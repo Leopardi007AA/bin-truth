@@ -1,8 +1,8 @@
 # Model card — Bin-Truth image classifier
 
-## Status on 2026-12-18
+## Status on 2026-12-20
 
-No trained model is present. The team confirmed zero collected photos/videos on this date. Training, export, calibration and evaluation code is implemented; actual weights and all model-performance measurements are absent. The API continues to return 503 for image prediction until genuine model, ordered labels and calibration files are installed.
+A real EfficientNet-B0 pilot model has been trained as `pilot_v1` from the team-approved photo annotations. `ml/artifacts/model.onnx`, ordered `labels.json`, `calibration.json` and `freeze.json` are present. This is **not the final benchmark**: the pilot contains 104 provisional object groups, 26 calibration photos and 25 test photos, below the planned 36-object calibration and 84-object test targets. The pilot is retained to document the requested experiment, not as a production accuracy claim.
 
 ## Model details
 
@@ -10,7 +10,7 @@ The training default is an ImageNet-pretrained EfficientNet-B0 from `timm`, with
 
 Training uses seed 42, weighted sampling, AdamW and a cosine learning-rate schedule. The default schedule is 12 epochs; the first two train only the classifier head. Backbone batch-normalization statistics remain frozen during that phase. Cross-entropy has no label smoothing. The best validation macro-F1 checkpoint is exported to ONNX opset 17 and checked against PyTorch on a real validation image.
 
-The run records its actual initial checkpoint configuration, software versions, data identity, epoch history, selected weights and export parity. Model version, binary size, CPU latency, number of training images and validation scores must be filled from a real run; none is measured now.
+The run records its actual initial checkpoint configuration, software versions, data identity, epoch history, selected weights and export parity. `pilot_v0` and `pilot_v1` were executed on 230 training and 58 validation images with object-disjoint provenance. The selected pilot v1 validation endpoint reached 0.413793 top-1 accuracy and 0.377703 macro-F1 at epoch 12; these are pilot validation measurements, not final project metrics.
 
 ## Intended use
 
@@ -18,9 +18,9 @@ Classify one photographed household item, then pass its class and user-confirmed
 
 ## Calibration and evaluation
 
-Temperature scaling minimizes negative log-likelihood on held-out, human-checked calibration photos. The confidence threshold selects the maximum empirical coverage satisfying the declared selective-accuracy target and minimum answered count. Equal-confidence items are included together. A threshold of 1.01 means always abstain. This target is a calibration-set criterion, not a guarantee about future accuracy.
+Temperature scaling minimizes negative log-likelihood on held-out, human-checked calibration photos. In the pilot, `T = 2.550033` and the declared 0.95 target with at least 30 answered photos had no qualifying threshold, so `tau = 1.01` means always abstain. This target is a calibration-set criterion, not a guarantee about future accuracy.
 
-The deployed ONNX model, labels, calibrated temperature/threshold, preprocessing and city-rule files are hashed at freeze. Final test inference requires explicit opening and records a one-shot audit. Accuracy, macro-F1, calibration, selective performance, object-clustered intervals and figures are generated only from the frozen real test predictions. See [evaluation](docs/EVAL.md).
+The deployed ONNX model, labels, calibrated temperature/threshold, preprocessing and city-rule files are hashed at freeze. The pilot test was explicitly opened once and records a one-shot audit. Its 25-photo/9-object results are in `ml/artifacts/eval/results.json` and `docs/EVAL.md`; top-1 accuracy was 0.240000 and macro-F1 0.133333, while calibrated coverage was 0 because the threshold always abstains. These values are pilot-only and do not establish population performance. See [evaluation](docs/EVAL.md).
 
 ## Data and privacy
 

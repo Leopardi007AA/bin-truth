@@ -2,7 +2,13 @@
 
 ## Status on 2026-12-18
 
-The team confirmed zero collected photographs/videos. No classifier has been trained or calibrated, and the final test has not been opened. Accuracy, macro-F1, ECE, coverage, selective accuracy, confident-wrong rate and impact are **not measured**.
+## Current status on 2026-12-20
+
+A real pilot was run from the team-approved photo annotations. `pilot_v0` and `pilot_v1` were trained, `pilot_v1` was calibrated, frozen and evaluated once. The outputs are real but **pilot-only**, not the planned final benchmark: 104 provisional object groups were available, with 26 calibration photos/9 objects and 25 test photos/9 objects.
+
+The pilot reports top-1 accuracy **0.240000**, macro-F1 **0.133333**, ECE before/after scaling **0.369661 / 0.183396**, NLL before/after scaling **2.634599 / 2.099393**, temperature **2.550033**, and threshold **1.010000**. The 0.95 selective-accuracy target was not met, so the deployed pilot abstains on every test photo: coverage **0.000000** and selective accuracy is not estimable. These measurements must not be presented as final project accuracy.
+
+The generated source-of-truth report is [the pilot report](EVAL_pilot.md), with aggregate results in `../ml/artifacts/eval/results.json`. City impact remains unmeasured because no independent `gt_bin_<city>` and `gt_stream_<city>` labels were supplied.
 
 ## Planned benchmark
 
