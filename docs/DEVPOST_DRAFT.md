@@ -28,9 +28,9 @@ The project uses municipality-specific YAML rule registries with citations, a de
 
 ## Results
 
-There are no image-classification, calibration, user-study or environmental-impact results. On the current PR branch, the rules package has 40 cited rules across three municipalities and 72 deterministic golden cases. These cases test rule logic, not model accuracy or real-world recycling behaviour.
+Rules package: 40 cited rules across three municipalities and 72 deterministic golden cases. These test rule logic, not model accuracy or recycling behaviour. Example from the rules: a food-soiled cardboard box goes to residual in Cambridge, to organic in Rome (AMA 2021 household guide), and Rieti's leaflet gives no defensible rule, so the app returns "unknown".
 
-A preliminary pack of 180 images in 57 object groups exists in the repository. Its provenance, reuse permissions and annotations still need team review. It is not a verified benchmark or a basis for training or performance claims.
+Photo pilot: 339 team-collected photos, labelled by one team member with a 20% independent recheck. We trained a small pilot classifier (EfficientNet-B0) and froze it before a single test run on 25 photos of 9 objects. Top-1 accuracy was 24% (95% interval 6% to 37%), and its calibrated confidence threshold never reached our 95% target, so the model always abstains. We kept these results as measured. The classifier is therefore not enabled in the demo. There is no volunteer-study or environmental-impact result.
 
 ## Challenges
 
@@ -46,15 +46,15 @@ A reliable disposal answer needs more than an item category: locality, item cond
 
 ## Limitations
 
-The interface is a local prototype, not a verified public deployment. It uses manual item selection; no trained image classifier, rights-cleared benchmark, human-checked image labels, calibration, volunteer study or impact measurement is available. Rules cover only the cited sources and may have address or service-area limits. Final source and asset review is pending.
+The interface is a local prototype unless a hosted URL is listed below. It uses manual item selection. The pilot classifier is too weak to use (24% top-1 on 25 test photos, always abstains), the benchmark is small (9 test objects), and there is no volunteer study or impact measurement. Rules cover only the cited sources and may have address or service-area limits. Final source and asset review is pending.
 
 ## What's next
 
-Complete a human review of municipal sources; resolve the preliminary image package's provenance and permissions; collect and independently label suitable data; run the pre-registered calibration/test and volunteer protocol; then record a public demo and evaluate before making performance claims.
+Review municipal sources with a waste operator; grow the benchmark to 84 test and 36 calibration objects; retrain and recalibrate so the model can answer with confidence; run the volunteer protocol; and measure whether people choose the right bin more often before making any impact claim.
 
 ## How we used AI
 
-AI assistants helped inspect project materials and draft implementation code, tests and an initial structure for municipality rules. No classifier was trained and no benchmark labels or metrics were generated in this recovery. Municipal interpretations, image permissions and any future labels require human review. See [`docs/AI_USAGE.md`](AI_USAGE.md).
+AI assistants helped inspect project materials and draft implementation code, tests and an initial structure for municipality rules. AI assistants did not label benchmark photos or produce metrics: labels were made and rechecked by team members, and all metrics come from the evaluation scripts. Municipal interpretations require human review. See [`docs/AI_USAGE.md`](AI_USAGE.md).
 
 ## Built with
 

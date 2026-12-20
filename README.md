@@ -4,15 +4,15 @@
 
 Built for Arbiter Hacks V1 · Theme Track: *Rethinking Waste*.
 
-## Current status (20 Dec 2026; PR #26 branch, not yet merged)
+## Current status (20 Dec 2026)
 
-- Three municipality rule registries are prepared: Rieti (limited to the ASM door-to-door zones described in its leaflet), Rome, and Cambridge, England.
-- A deterministic rules engine, API, manual lookup UI, citation validator, rule fixtures and CI workflow are implemented in this branch.
-- The repository contains a **preliminary pack of 180 images in 57 object groups** under `data/preliminary/foto2/`. Its provenance, image-use permissions and annotations have not been cleared by the team. It is not the team's photo benchmark, has no verified human labels or split, and is not training-ready.
-- **Verified team-collected benchmark photos: 0.** There is no trained model, verified labels file, calibration, image prediction, benchmark score, volunteer-study result, or measured impact result. `/api/predict` fails closed until genuine model artifacts are reviewed and added.
-- Role B's data preparation, training/ONNX export, calibration, freeze, one-shot evaluation and volunteer-bootstrap pipeline is implemented and software-tested. This is code readiness, not evidence of a completed data or ML run. See [`ml/README.md`](ml/README.md).
-- Rule sources were re-read on 2026-12-19 (see [`docs/SOURCES.md`](docs/SOURCES.md) for what was and was not verified). Final line-by-line human review is still due, especially AMA's battery and textile pages and the applicability of each rule.
-- The Devpost draft is being corrected in this branch. It has not been submitted; there is no verified public deployment or completed public demo video.
+- Three municipality rule registries with citations: Rieti (limited to the ASM door-to-door zones in its leaflet), Rome and Cambridge, England. 40 cited rules and 72 deterministic golden cases; the validator and CI pass.
+- Deterministic rules engine, API, manual lookup and city-comparison UI. The photo upload screen is not built.
+- 339 team-collected photos with labels recorded as verified, including an independent 20% recheck (see `docs/LABEL_VERIFICATION.md`).
+- A **pilot** image classifier (EfficientNet-B0, `pilot_v1`) is in `ml/artifacts/`. On its frozen 25-photo, 9-object test it reached 24% top-1 accuracy, and its calibrated threshold makes it always abstain. It is not a working photo-recognition feature and must not be presented as one. See `docs/EVAL_pilot.md`.
+- No volunteer-study result, impact measurement, public deployment, or submitted Devpost entry. Run it locally with the steps below.
+- Rule sources were re-read on 2026-12-19 (`docs/SOURCES.md`); final human review is still due, especially AMA's battery and textile pages.
+- Evidence summary: `docs/evidence.md`.
 
 ## Why this project
 
@@ -25,10 +25,10 @@ A material label alone does not determine what a person should do: local collect
 | Municipal rules and normalized streams | Prepared for three cities; final human source review pending |
 | `ok` / `need_info` / `unknown_rule` rules engine | Implemented with unit tests |
 | API, city comparison and manual lookup UI | Implemented for local use; no public deployment claimed |
-| ONNX serving adapter | Prepared; unavailable without verified model, labels and calibration files |
-| Data preparation, training/export, calibration, freeze and evaluation | Implemented and software-tested; real runs await rights-cleared data and human labels |
-| Preliminary image pack | 180 images / 57 object groups; provenance, rights and labels unverified; not a benchmark |
-| Team photo benchmark and human-checked labels | Not started (0 verified team-collected benchmark photos) |
+| ONNX serving adapter | Pilot model present; always abstains at the frozen threshold |
+| Data preparation, training/export, calibration, freeze and evaluation | Pilot run completed on a small split; final benchmark not run |
+| Team photos | 339 photos, labels recorded as verified (20% recheck); pilot split only |
+| Full benchmark (84 test / 36 calibration objects) | Not reached; pilot has 9 and 9 |
 | Demo video, impact/accuracy claims, Devpost submission | Not complete; no fabricated figures |
 
 ## Repository layout
@@ -41,7 +41,7 @@ ml/           data preparation, training/export, calibration, freeze/evaluation,
 benchmark/    protocol and empty label template; no actual photo benchmark labels
 
 docs/         sources, dataset, evaluation, AI use, limitations and event facts
-data/preliminary/foto2/  unverified preliminary image pack; not approved for model claims
+data/preliminary/  team photos with verified labels (pilot data; see docs/LABEL_VERIFICATION.md)
 ```
 
 ## Run locally
@@ -61,4 +61,4 @@ Open `http://127.0.0.1:8000`. Select a category and city; the API returns an evi
 
 ## Data and evidence integrity
 
-Read [`docs/DATASET.md`](docs/DATASET.md), [`docs/EVAL.md`](docs/EVAL.md), [`docs/FACTS.md`](docs/FACTS.md), and [`docs/SOURCES.md`](docs/SOURCES.md). `rules/golden_cases.csv` is a set of deterministic policy-engine fixtures; it is not a photographic benchmark and must not be used as ML training or evaluation data. The preliminary image pack is also not a benchmark until provenance, permissions, labels and object-level splits are verified by people.
+Read [`docs/DATASET.md`](docs/DATASET.md), [`docs/EVAL.md`](docs/EVAL.md), [`docs/FACTS.md`](docs/FACTS.md), and [`docs/SOURCES.md`](docs/SOURCES.md). `rules/golden_cases.csv` is a set of deterministic policy-engine fixtures; it is not a photographic benchmark and must not be used as ML training or evaluation data. The photo set is a small pilot (9 test objects); it is not the final benchmark.
