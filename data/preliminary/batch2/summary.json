@@ -1,0 +1,15 @@
+{
+  "image_count": 159,
+  "sources": {
+    "ruolo_a": {
+      "images": 90,
+      "object_groups": 30
+    },
+    "fotomprog": {
+      "images": 69,
+      "object_groups": 17
+    }
+  },
+  "training_ready": false,
+  "status": "preliminary review required"
+}
