@@ -1,0 +1,894 @@
+{
+  "taxonomy": {
+    "version": 1,
+    "attributes": {
+      "soiled": {
+        "type": "boolean",
+        "description": "visible food residue, grease, or not empty; ambiguous severity must be surfaced"
+      },
+      "has_cap_or_lid": {
+        "type": "boolean",
+        "description": "cap or lid still on the item"
+      },
+      "glass_color": {
+        "type": "enum",
+        "values": [
+          "clear",
+          "green",
+          "brown",
+          "unknown"
+        ]
+      },
+      "is_black_plastic": {
+        "type": "boolean",
+        "description": "plastic is visibly black; only relevant where local rules distinguish it"
+      },
+      "has_metallic_layer": {
+        "type": "boolean",
+        "description": "plastic film/wrapper has a metallic layer"
+      }
+    },
+    "classes": [
+      {
+        "id": "paper",
+        "description": "loose paper, newspapers, sheets",
+        "attributes": [
+          "soiled"
+        ]
+      },
+      {
+        "id": "cardboard",
+        "description": "corrugated cardboard, boxes (also pizza boxes)",
+        "attributes": [
+          "soiled"
+        ]
+      },
+      {
+        "id": "carton_composite",
+        "description": "beverage and milk cartons (Tetra Pak type)",
+        "attributes": [
+          "has_cap_or_lid"
+        ]
+      },
+      {
+        "id": "glass",
+        "description": "glass bottles and jars",
+        "attributes": [
+          "glass_color",
+          "has_cap_or_lid",
+          "soiled"
+        ]
+      },
+      {
+        "id": "metal_can",
+        "description": "cans, tins, metal jars",
+        "attributes": [
+          "soiled",
+          "has_cap_or_lid"
+        ]
+      },
+      {
+        "id": "plastic_bottle",
+        "description": "plastic bottles",
+        "attributes": [
+          "has_cap_or_lid",
+          "is_black_plastic"
+        ]
+      },
+      {
+        "id": "plastic_container",
+        "description": "trays, tubs, yogurt pots",
+        "attributes": [
+          "soiled",
+          "has_cap_or_lid",
+          "is_black_plastic"
+        ]
+      },
+      {
+        "id": "plastic_film_bag",
+        "description": "bags, films, wrappers",
+        "attributes": [
+          "soiled",
+          "has_metallic_layer"
+        ]
+      },
+      {
+        "id": "food_waste",
+        "description": "organic food scraps",
+        "attributes": []
+      },
+      {
+        "id": "battery",
+        "description": "batteries and small cells (special collection)",
+        "attributes": []
+      },
+      {
+        "id": "textile_shoes",
+        "description": "clothes and shoes",
+        "attributes": []
+      },
+      {
+        "id": "other_non_recyclable",
+        "description": "everything that goes in residual waste (shards, dirt, etc.)",
+        "attributes": []
+      }
+    ],
+    "streams": [
+      "paper",
+      "plastic",
+      "metal",
+      "glass",
+      "organic",
+      "residual",
+      "mixed",
+      "hazardous",
+      "textile"
+    ]
+  },
+  "municipalities": [
+    {
+      "municipality": "cambridge",
+      "name": "Cambridge (England)",
+      "country": "GB",
+      "language": "en",
+      "scope": "Greater Cambridge Shared Waste serves Cambridge and South Cambridgeshire. Weekly food waste collections started in 2026 for all households except bespoke underground collection systems; check local service/calendar. Battery instructions differ for shared flats versus houses with wheelie bins.",
+      "sources": [
+        {
+          "id": "gcw-bins",
+          "title": "Greater Cambridge Shared Waste, What are your bins for?",
+          "url": "https://www.greatercambridgewaste.org/what-are-your-bins-for",
+          "retrieved": "2026-12-16"
+        },
+        {
+          "id": "gcw-items",
+          "title": "Greater Cambridge Shared Waste, What goes in which bin?",
+          "url": "https://www.greatercambridgewaste.org/residents/what-goes-in-which-bin",
+          "retrieved": "2026-12-16"
+        },
+        {
+          "id": "cam-recycling-points",
+          "title": "Cambridge City Council, Find a recycling point",
+          "url": "https://www.cambridge.gov.uk/recycling-points",
+          "retrieved": "2026-12-16"
+        },
+        {
+          "id": "gcw-food",
+          "title": "Greater Cambridge Shared Waste, Weekly food waste collections",
+          "url": "https://www.greatercambridgewaste.org/food-waste/weekly-food-waste-collections",
+          "retrieved": "2026-12-16"
+        }
+      ],
+      "bins": {
+        "blue": {
+          "label_local": "Blue mixed recycling bin",
+          "label_en": "Blue mixed recycling bin",
+          "color": "#2563EB",
+          "stream": "mixed"
+        },
+        "black": {
+          "label_local": "Black residual bin",
+          "label_en": "Black residual bin",
+          "color": "#111827",
+          "stream": "residual"
+        },
+        "food": {
+          "label_local": "Silver food caddy / shared food bin",
+          "label_en": "Silver food caddy / shared food bin",
+          "color": "#94A3B8",
+          "stream": "organic"
+        },
+        "battery_collection": {
+          "label_local": "Battery collection (bag on bin lid or local point)",
+          "label_en": "Battery collection (bag on bin lid or local point)",
+          "color": "#7C3AED",
+          "stream": "hazardous"
+        },
+        "textile_point": {
+          "label_local": "Textile recycling point",
+          "label_en": "Textile recycling point",
+          "color": "#BE123C",
+          "stream": "textile"
+        }
+      },
+      "coverage": {
+        "paper": "supported",
+        "cardboard": "supported",
+        "carton_composite": "supported",
+        "glass": "supported",
+        "metal_can": "supported",
+        "plastic_bottle": "supported",
+        "plastic_container": "supported",
+        "plastic_film_bag": "supported",
+        "food_waste": "supported",
+        "battery": "supported",
+        "textile_shoes": "supported",
+        "other_non_recyclable": "supported"
+      },
+      "rules": [
+        {
+          "item": "paper",
+          "bin": "blue",
+          "instruction_en": "Put clean paper in the blue mixed-recycling bin.",
+          "citation": {
+            "doc": "gcw-bins",
+            "page": "What can go in my blue bin? — Yes",
+            "quote": "Paper, newspapers, magazines and envelopes"
+          }
+        },
+        {
+          "item": "cardboard",
+          "when": {
+            "soiled": false
+          },
+          "bin": "blue",
+          "instruction_en": "Put clean, dry cardboard in the blue bin; flatten large boxes.",
+          "citation": {
+            "doc": "gcw-items",
+            "page": "Cardboard — Blue Bin",
+            "quote": "All types of clean and dry cardboard are accepted in the blue bin."
+          }
+        },
+        {
+          "item": "cardboard",
+          "when": {
+            "soiled": true
+          },
+          "bin": "black",
+          "instruction_en": "Put dirty or food-soiled cardboard packaging in the black bin.",
+          "citation": {
+            "doc": "gcw-items",
+            "page": "Plastic film, bags and wrappers — Black Bin",
+            "quote": "Very dirty items and those with food left inside should either be cleaned before recycling or put in the black bin."
+          }
+        },
+        {
+          "item": "carton_composite",
+          "bin": "blue",
+          "instruction_en": "Rinse and squash the beverage carton, then replace its cap before recycling.",
+          "citation": {
+            "doc": "gcw-bins",
+            "page": "What can go in my blue bin? — Yes",
+            "quote": "Cartons (for example, Tetra Pak)"
+          }
+        },
+        {
+          "item": "glass",
+          "bin": "blue",
+          "instruction_en": "Place empty glass bottles and jars in the blue mixed-recycling bin.",
+          "citation": {
+            "doc": "gcw-bins",
+            "page": "What can go in my blue bin? — Yes",
+            "quote": "Glass jars and bottles"
+          }
+        },
+        {
+          "item": "metal_can",
+          "bin": "blue",
+          "instruction_en": "Empty food and drink cans before placing them in the blue bin.",
+          "citation": {
+            "doc": "gcw-bins",
+            "page": "What can go in my blue bin? — Yes",
+            "quote": "Food and drinks cans"
+          }
+        },
+        {
+          "item": "plastic_bottle",
+          "when": {
+            "is_black_plastic": false
+          },
+          "bin": "blue",
+          "instruction_en": "Recycle plastic bottles in the blue bin; black plastic is excluded.",
+          "citation": {
+            "doc": "gcw-bins",
+            "page": "What can go in my blue bin? — Yes",
+            "quote": "Plastic bottles, pots, tubs and trays (excluding any black plastic which cannot currently be recycled)"
+          }
+        },
+        {
+          "item": "plastic_bottle",
+          "when": {
+            "is_black_plastic": true
+          },
+          "bin": "black",
+          "instruction_en": "Put non-recyclable black plastic in the black residual bin.",
+          "citation": {
+            "doc": "gcw-bins",
+            "page": "Blue-bin exclusion / black-bin purpose",
+            "quote": "Black bin - non-recyclable and non-compostable material"
+          }
+        },
+        {
+          "item": "plastic_container",
+          "when": {
+            "is_black_plastic": false
+          },
+          "bin": "blue",
+          "instruction_en": "Recycle accepted plastic pots, tubs and trays in the blue bin; black plastic is excluded.",
+          "citation": {
+            "doc": "gcw-bins",
+            "page": "What can go in my blue bin? — Yes",
+            "quote": "Plastic bottles, pots, tubs and trays (excluding any black plastic which cannot currently be recycled)"
+          }
+        },
+        {
+          "item": "plastic_container",
+          "when": {
+            "is_black_plastic": true
+          },
+          "bin": "black",
+          "instruction_en": "Put non-recyclable black plastic in the black residual bin.",
+          "citation": {
+            "doc": "gcw-bins",
+            "page": "Blue-bin exclusion / black-bin purpose",
+            "quote": "Black bin - non-recyclable and non-compostable material"
+          }
+        },
+        {
+          "item": "plastic_film_bag",
+          "when": {
+            "soiled": false,
+            "has_metallic_layer": false
+          },
+          "bin": "blue",
+          "instruction_en": "Only clean, empty, non-metallic plastic bags and film go in the blue bin.",
+          "citation": {
+            "doc": "gcw-bins",
+            "page": "What can go in my blue bin? — Yes",
+            "quote": "Non-metallic plastic packets or wrappers, for example: bread bags, pasta bags"
+          }
+        },
+        {
+          "item": "plastic_film_bag",
+          "when": {
+            "soiled": true,
+            "has_metallic_layer": false
+          },
+          "bin": "black",
+          "instruction_en": "Put very dirty or food-soiled, non-metallic plastic packaging in the black bin.",
+          "citation": {
+            "doc": "gcw-items",
+            "page": "Plastic film, bags and wrappers — Black Bin",
+            "quote": "Very dirty items and those with food left inside should either be cleaned before recycling or put in the black bin."
+          }
+        },
+        {
+          "item": "food_waste",
+          "bin": "food",
+          "instruction_en": "Use the silver food caddy or shared food-waste bin; do not put packaging in it.",
+          "citation": {
+            "doc": "gcw-food",
+            "page": "What you can put in your food waste caddy",
+            "quote": "all uneaten food and plate scrapings"
+          }
+        },
+        {
+          "item": "battery",
+          "bin": "battery_collection",
+          "instruction_en": "Never put batteries inside a bin; for eligible household service, bag them and place on top of a wheelie-bin lid.",
+          "citation": {
+            "doc": "gcw-bins",
+            "page": "What can go in my blue bin? — battery guidance",
+            "quote": "put them in a small tied plastic bag and place it loosely on top of your blue, green or black bin lid"
+          }
+        },
+        {
+          "item": "textile_shoes",
+          "bin": "textile_point",
+          "instruction_en": "Take clean, dry textiles and shoes to a local recycling point; pillows and duvets are excluded.",
+          "citation": {
+            "doc": "cam-recycling-points",
+            "page": "Locations and Types of Waste",
+            "quote": "Clean, dry textiles (incl. worn-out clothes) and shoes. No pillows or duvets."
+          }
+        },
+        {
+          "item": "other_non_recyclable",
+          "bin": "black",
+          "instruction_en": "Put non-recyclable and non-compostable household waste in the black bin.",
+          "citation": {
+            "doc": "gcw-bins",
+            "page": "What can go in my black bin? — Yes",
+            "quote": "General household non-recyclable and non-compostable material waste"
+          }
+        }
+      ],
+      "unknown_rules": [
+        {
+          "item": "plastic_film_bag",
+          "when": {
+            "has_metallic_layer": true
+          },
+          "reason": "Metallic film is excluded from the blue bin; the reviewed council source points to specialist supermarket collection, not a household bin."
+        }
+      ],
+      "limitations": [
+        "Glass color is not a deciding field for the documented blue-bin stream.",
+        "The soiled boolean cannot represent how dirty an item is or whether it can first be cleaned; black-bin advice applies to very dirty/food-left items.",
+        "Battery collection for flats/shared accommodation is different; use the service-specific instructions, not the wheelie-bin-lid method.",
+        "The registry must ask whether plastic is black and whether film has a metallic layer; neither attribute is inferred by the current ML classifier."
+      ]
+    },
+    {
+      "municipality": "rieti",
+      "name": "Rieti (ASM door-to-door zones described in the linked leaflet)",
+      "country": "IT",
+      "language": "it",
+      "scope": "The material rules below are drawn from ASM’s linked Terminillo door-to-door leaflet. ASM lists 2026 calendars for the Velino and Terminillo zones, but the linked leaflet is undated and does not prove identical rules for every address, the historic centre, or every collection mode. Confirm local instructions by address.",
+      "sources": [
+        {
+          "id": "asm-zona-terminillo",
+          "title": "ASM Rieti, Porta a Porta Terminillo — opuscolo informativo",
+          "url": "https://www.asmrieti.it/images/pdf/portaporta/Porta%20a%20Porta%20Terminillo%20opuscolo.pdf",
+          "retrieved": "2026-12-16"
+        },
+        {
+          "id": "asm-porta-a-porta-2026",
+          "title": "ASM Rieti, Raccolta porta a porta (zone and 2026 calendars)",
+          "url": "https://www.asmrieti.it/index.php/igiene-urbana/raccolta-porta-a-porta",
+          "retrieved": "2026-12-16"
+        }
+      ],
+      "bins": {
+        "paper": {
+          "label_local": "Carta (blu)",
+          "label_en": "Paper (blue)",
+          "color": "#2563EB",
+          "stream": "paper"
+        },
+        "multi": {
+          "label_local": "Plastica e metallo (sacco giallo)",
+          "label_en": "Plastic & metal (yellow bag)",
+          "color": "#F59E0B",
+          "stream": "mixed"
+        },
+        "organic": {
+          "label_local": "Organico (marrone)",
+          "label_en": "Food waste (brown)",
+          "color": "#92400E",
+          "stream": "organic"
+        },
+        "glass": {
+          "label_local": "Vetro (verde)",
+          "label_en": "Glass (green)",
+          "color": "#16A34A",
+          "stream": "glass"
+        },
+        "residual": {
+          "label_local": "Secco residuo (grigio)",
+          "label_en": "Residual waste (grey)",
+          "color": "#6B7280",
+          "stream": "residual"
+        },
+        "battery_recycling": {
+          "label_local": "Isola ecologica / centro di raccolta",
+          "label_en": "Collection centre",
+          "color": "#7C3AED",
+          "stream": "hazardous"
+        }
+      },
+      "coverage": {
+        "paper": "supported",
+        "cardboard": "supported",
+        "carton_composite": "supported",
+        "glass": "supported",
+        "metal_can": "supported",
+        "plastic_bottle": "supported",
+        "plastic_container": "supported",
+        "plastic_film_bag": "supported",
+        "food_waste": "supported",
+        "battery": "supported",
+        "textile_shoes": "unknown",
+        "other_non_recyclable": "supported"
+      },
+      "rules": [
+        {
+          "item": "paper",
+          "when": {
+            "soiled": false
+          },
+          "bin": "paper",
+          "instruction_en": "Place clean paper in the blue paper container; do not use plastic bags.",
+          "citation": {
+            "doc": "asm-zona-terminillo",
+            "page": "Carta e cartone",
+            "quote": "Imballaggi di carta",
+            "quote_en": "Paper packaging"
+          }
+        },
+        {
+          "item": "cardboard",
+          "when": {
+            "soiled": false
+          },
+          "bin": "paper",
+          "instruction_en": "Flatten clean cardboard and place it in the blue paper container.",
+          "citation": {
+            "doc": "asm-zona-terminillo",
+            "page": "Carta e cartone",
+            "quote": "Cartone e cartoncino",
+            "quote_en": "Cardboard and paperboard"
+          }
+        },
+        {
+          "item": "carton_composite",
+          "bin": "paper",
+          "instruction_en": "Empty and flatten the beverage carton before placing it with paper.",
+          "citation": {
+            "doc": "asm-zona-terminillo",
+            "page": "Carta e cartone",
+            "quote": "Contenitori per bevande in Tetra Pak®",
+            "quote_en": "Tetra Pak® beverage containers"
+          }
+        },
+        {
+          "item": "glass",
+          "bin": "glass",
+          "instruction_en": "Empty glass bottles and jars and place them in the green glass container.",
+          "citation": {
+            "doc": "asm-zona-terminillo",
+            "page": "Vetro",
+            "quote": "Bottiglie, vasetti, barattoli e contenitori in genere di vetro",
+            "quote_en": "Bottles, small jars, jars and glass containers in general"
+          }
+        },
+        {
+          "item": "metal_can",
+          "bin": "multi",
+          "instruction_en": "Place empty metal food cans and tins in the yellow plastics-and-metals bag.",
+          "citation": {
+            "doc": "asm-zona-terminillo",
+            "page": "Imballaggi in plastica e metallo",
+            "quote": "Lattine in alluminio, barattoli in metallo",
+            "quote_en": "Aluminium cans, metal tins"
+          }
+        },
+        {
+          "item": "plastic_bottle",
+          "bin": "multi",
+          "instruction_en": "Empty and squash plastic bottles before placing them in the yellow bag.",
+          "citation": {
+            "doc": "asm-zona-terminillo",
+            "page": "Imballaggi in plastica e metallo",
+            "quote": "Bottiglie e contenitori in plastica",
+            "quote_en": "Plastic bottles and containers"
+          }
+        },
+        {
+          "item": "plastic_container",
+          "bin": "multi",
+          "instruction_en": "Place plastic food trays and packaging containers in the yellow bag.",
+          "citation": {
+            "doc": "asm-zona-terminillo",
+            "page": "Imballaggi in plastica e metallo",
+            "quote": "Vaschette per alimenti in plastica",
+            "quote_en": "Plastic food trays"
+          }
+        },
+        {
+          "item": "plastic_film_bag",
+          "bin": "multi",
+          "instruction_en": "Place plastic bags in the yellow plastics-and-metals bag.",
+          "citation": {
+            "doc": "asm-zona-terminillo",
+            "page": "Imballaggi in plastica e metallo",
+            "quote": "Buste in plastica",
+            "quote_en": "Plastic bags"
+          }
+        },
+        {
+          "item": "food_waste",
+          "bin": "organic",
+          "instruction_en": "Put food scraps in the brown organic-waste container using a compostable liner.",
+          "citation": {
+            "doc": "asm-zona-terminillo",
+            "page": "Organico",
+            "quote": "Avanzi di cibo cotti o crudi",
+            "quote_en": "Leftover food, cooked or raw"
+          }
+        },
+        {
+          "item": "battery",
+          "bin": "battery_recycling",
+          "instruction_en": "Take spent household batteries to the Casapenta collection centre; do not put them in residual waste.",
+          "citation": {
+            "doc": "asm-zona-terminillo",
+            "page": "Isola ecologica di Casapenta",
+            "quote": "Pile e batterie esauste",
+            "quote_en": "Spent batteries and accumulators"
+          }
+        },
+        {
+          "item": "other_non_recyclable",
+          "bin": "residual",
+          "instruction_en": "Use the grey residual-waste container only for items that cannot be separately collected.",
+          "citation": {
+            "doc": "asm-zona-terminillo",
+            "page": "Secco residuo",
+            "quote": "Tutto ciò che non può essere differenziato",
+            "quote_en": "Everything that cannot be separately collected"
+          }
+        }
+      ],
+      "unknown_rules": [
+        {
+          "item": "cardboard",
+          "when": {
+            "soiled": true
+          },
+          "reason": "ASM excludes heavily food-soiled paper/cardboard from the paper stream, but the reviewed guidance does not establish a reliable destination for all soiled pizza boxes."
+        },
+        {
+          "item": "paper",
+          "when": {
+            "soiled": true
+          },
+          "reason": "The leaflet mentions greasy paper with organic waste and also excludes paper heavily soiled with food; the single boolean attribute does not resolve that distinction."
+        },
+        {
+          "item": "textile_shoes",
+          "reason": "No current, item-specific textile/shoe stream was confirmed in the reviewed Rieti/ASM sources."
+        }
+      ],
+      "limitations": [
+        "Only the scope stated above is supported.",
+        "The taxonomy’s soiled attribute cannot distinguish mildly greasy paper from heavily food-soiled paper; ambiguous cases return unknown_rule.",
+        "Glass cap handling and colour sorting are not specified in the reviewed leaflet."
+      ]
+    },
+    {
+      "municipality": "rome",
+      "name": "Roma",
+      "country": "IT",
+      "language": "it",
+      "scope": "AMA describes both street-bin and door-to-door collection; bin access and pickup mode vary by area. This registry encodes the broad streams and cited exceptions, not a building-specific collection calendar.",
+      "sources": [
+        {
+          "id": "ama-territory",
+          "title": "AMA Roma, Raccolta sul territorio",
+          "url": "https://www.amaroma.it/it/servizi/raccolta-sul-territorio",
+          "retrieved": "2026-12-16"
+        },
+        {
+          "id": "ama-plastic-metal",
+          "title": "AMA Roma, Plastica e metalli",
+          "url": "https://www.amaroma.it/it/dove-si-butta/6479-plastica-e-metalli",
+          "retrieved": "2026-12-16"
+        },
+        {
+          "id": "ama-guida-famiglie-2021",
+          "title": "AMA Roma, La raccolta differenziata a casa tua - guida per le famiglie (edition June 2021)",
+          "url": "https://www.amaroma.it/public/files/raccolta-differenziata/2021/guida-famiglie-2021_Nuovi-Colori_web.pdf",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "id": "ama-batteries",
+          "title": "AMA Roma, Contenitori pile e batterie esauste",
+          "url": "https://www.amaroma.it/it/servizi/contenitori-pile-e-batterie-esauste",
+          "retrieved": "2026-12-16"
+        },
+        {
+          "id": "ama-textiles",
+          "title": "AMA Roma, Contenitori tessili, abiti e accessori usati",
+          "url": "https://www.amaroma.it/servizi/contenitori-tessili-abiti-e-accessori-di-abbigliamento-usati",
+          "retrieved": "2026-12-16"
+        }
+      ],
+      "bins": {
+        "paper": {
+          "label_local": "Carta e cartone (blu)",
+          "label_en": "Paper & cardboard (blue)",
+          "color": "#2563EB",
+          "stream": "paper"
+        },
+        "multi": {
+          "label_local": "Plastica e metalli (giallo)",
+          "label_en": "Plastic & metals (yellow)",
+          "color": "#F59E0B",
+          "stream": "mixed"
+        },
+        "organic": {
+          "label_local": "Organico (marrone)",
+          "label_en": "Food waste (brown)",
+          "color": "#92400E",
+          "stream": "organic"
+        },
+        "glass": {
+          "label_local": "Vetro (verde)",
+          "label_en": "Glass (green)",
+          "color": "#16A34A",
+          "stream": "glass"
+        },
+        "residual": {
+          "label_local": "Indifferenziato (grigio)",
+          "label_en": "Residual waste (grey)",
+          "color": "#6B7280",
+          "stream": "residual"
+        },
+        "battery_recycling": {
+          "label_local": "Contenitore pile / centro di raccolta",
+          "label_en": "Battery collection point",
+          "color": "#7C3AED",
+          "stream": "hazardous"
+        },
+        "textile_recycling": {
+          "label_local": "Contenitore tessili",
+          "label_en": "Textile collection container",
+          "color": "#BE123C",
+          "stream": "textile"
+        }
+      },
+      "coverage": {
+        "paper": "supported",
+        "cardboard": "supported",
+        "carton_composite": "supported",
+        "glass": "supported",
+        "metal_can": "supported",
+        "plastic_bottle": "supported",
+        "plastic_container": "supported",
+        "plastic_film_bag": "supported",
+        "food_waste": "supported",
+        "battery": "supported",
+        "textile_shoes": "supported",
+        "other_non_recyclable": "supported"
+      },
+      "rules": [
+        {
+          "item": "paper",
+          "bin": "paper",
+          "instruction_en": "Place paper packaging in the blue paper-and-cardboard stream.",
+          "citation": {
+            "doc": "ama-territory",
+            "page": "Cassonetti stradali — Cosa buttare",
+            "quote": "imballaggi e contenitori in carta e cartone",
+            "quote_en": "paper and cardboard packaging and containers"
+          }
+        },
+        {
+          "item": "cardboard",
+          "when": {
+            "soiled": false
+          },
+          "bin": "paper",
+          "instruction_en": "Place cardboard packaging in the blue paper-and-cardboard stream; follow the local collection method.",
+          "citation": {
+            "doc": "ama-territory",
+            "page": "Cassonetti stradali — Cosa buttare",
+            "quote": "imballaggi e contenitori in carta e cartone",
+            "quote_en": "paper and cardboard packaging and containers"
+          }
+        },
+        {
+          "item": "cardboard",
+          "when": {
+            "soiled": true
+          },
+          "bin": "organic",
+          "instruction_en": "AMA's 2021 household guide puts cardboard soiled with food, such as a greasy pizza box, in the brown organic bin, not in paper.",
+          "citation": {
+            "doc": "ama-guida-famiglie-2021",
+            "page": "p. 10 - Marrone, scarti alimentari e organici (Si)",
+            "quote": "carta e cartone sporchi di cibo",
+            "quote_en": "paper and cardboard soiled with food"
+          }
+        },
+        {
+          "item": "carton_composite",
+          "bin": "paper",
+          "instruction_en": "Put beverage cartons in the paper-and-cardboard stream as specified by AMA.",
+          "citation": {
+            "doc": "ama-guida-famiglie-2021",
+            "page": "p. 4 - Blu, carta, cartone, cartoncino (Si)",
+            "quote": "cartoni per bevande (es. in tetra pak)",
+            "quote_en": "beverage cartons (e.g. in Tetra Pak)"
+          }
+        },
+        {
+          "item": "glass",
+          "bin": "glass",
+          "instruction_en": "Place empty glass bottles and jars in the green glass container, without bags.",
+          "citation": {
+            "doc": "ama-territory",
+            "page": "Cassonetti stradali — Cosa buttare",
+            "quote": "Verde: vetro",
+            "quote_en": "Green: glass"
+          }
+        },
+        {
+          "item": "metal_can",
+          "bin": "multi",
+          "instruction_en": "Empty metal packaging and cans and place them in the yellow plastics-and-metals container.",
+          "citation": {
+            "doc": "ama-plastic-metal",
+            "page": "Cosa buttare",
+            "quote": "lattine",
+            "quote_en": "cans"
+          }
+        },
+        {
+          "item": "plastic_bottle",
+          "bin": "multi",
+          "instruction_en": "Empty plastic packaging bottles and place them in the yellow container.",
+          "citation": {
+            "doc": "ama-plastic-metal",
+            "page": "Le basi / Cosa buttare",
+            "quote": "solo imballaggi",
+            "quote_en": "packaging only"
+          }
+        },
+        {
+          "item": "plastic_container",
+          "bin": "multi",
+          "instruction_en": "Only plastic packaging containers go in the yellow container; non-packaging objects are excluded.",
+          "citation": {
+            "doc": "ama-plastic-metal",
+            "page": "Le basi / Cosa non buttare",
+            "quote": "solo imballaggi",
+            "quote_en": "packaging only"
+          }
+        },
+        {
+          "item": "plastic_film_bag",
+          "bin": "multi",
+          "instruction_en": "Place plastic packaging bags in the yellow plastics-and-metals container.",
+          "citation": {
+            "doc": "ama-plastic-metal",
+            "page": "Cosa buttare",
+            "quote": "buste e sacchetti",
+            "quote_en": "bags and sacks"
+          }
+        },
+        {
+          "item": "food_waste",
+          "bin": "organic",
+          "instruction_en": "Put food scraps in the brown organic-waste stream using a compostable bag.",
+          "citation": {
+            "doc": "ama-territory",
+            "page": "Cassonetti stradali — Cosa buttare",
+            "quote": "Marrone: scarti alimentari e organici",
+            "quote_en": "Brown: food scraps and organic waste"
+          }
+        },
+        {
+          "item": "battery",
+          "bin": "battery_recycling",
+          "instruction_en": "Use a dedicated battery collection container or collection centre; never use household recycling bins.",
+          "citation": {
+            "doc": "ama-batteries",
+            "page": "Cosa puoi conferire",
+            "quote": "contenitori presenti sul territorio",
+            "quote_en": "containers located across the territory"
+          }
+        },
+        {
+          "item": "textile_shoes",
+          "bin": "textile_recycling",
+          "instruction_en": "Place clean, dry textiles and shoes in a dedicated textile collection container, in a closed bag.",
+          "citation": {
+            "doc": "ama-textiles",
+            "page": "Cosa puoi conferire",
+            "quote": "asciutti e puliti",
+            "quote_en": "dry and clean"
+          }
+        },
+        {
+          "item": "other_non_recyclable",
+          "bin": "residual",
+          "instruction_en": "Place non-separable residual waste in the grey residual-waste container.",
+          "citation": {
+            "doc": "ama-territory",
+            "page": "Cassonetti stradali — Cosa buttare",
+            "quote": "Grigio: indifferenziato",
+            "quote_en": "Grey: residual waste"
+          }
+        }
+      ],
+      "unknown_rules": [],
+      "limitations": [
+        "On 2026-12-19 the live AMA web pages could not be opened by the review tool (site error). Paper, cartons, glass, yellow and organic rules were checked against AMA's household guide (edition June 2021); batteries and textiles could only be checked against the earlier web text, so a person must re-open those two pages.",
+        "The 2021 guide puts food-soiled or greasy pizza cardboard in the organic bin. An AMA FAQ page that earlier drafts cited for the opposite could not be retrieved, so it is no longer cited. Confirm against the current AMA page.",
+        "Only packaging belongs in the yellow plastic-and-metals stream; the taxonomy assumes these package classes refer to packaging.",
+        "Check the specific address for street versus door-to-door collection."
+      ]
+    }
+  ]
+}
