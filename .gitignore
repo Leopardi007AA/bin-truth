@@ -223,6 +223,7 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Bin-Truth private datasets, runs and local artifacts
+pilot_data/
 benchmark/photos/*
 !benchmark/photos/.gitkeep
 benchmark/labels.csv
